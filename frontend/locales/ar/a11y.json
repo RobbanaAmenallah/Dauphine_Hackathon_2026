@@ -1,0 +1,21 @@
+{
+  "open": "إعدادات العرض وإمكانية الوصول",
+  "short": "العرض",
+  "adultTitle": "راحة القراءة",
+  "adultDescription": "تُطبَّق هذه الإعدادات على هذا الجهاز ويتمّ حفظها.",
+  "childTitle": "إعداداتي",
+  "childDescription": "اختر ما يساعدك على الشعور بالراحة.",
+  "saveClose": "حسنًا!",
+  "reset": "إعادة الضبط",
+  "textSize": "حجم الخطّ",
+  "highContrast": "تباين معزَّز",
+  "spacing": "تباعد مريح",
+  "reducedMotion": "تقليل الحركات",
+  "reduceDistractions": "تقليل المشتّتات",
+  "reduceDistractionsHint": "يُخفي الزخارف والرسوم غير الضرورية.",
+  "calmMode": "الوضع الهادئ",
+  "calmModeHint": "ألوان وحركات أقلّ.",
+  "audio": "قراءة التعليمات صوتيًا",
+  "transcript": "عرض نصّ التسجيل الصوتي",
+  "showGuide": "إظهار المرشد"
+}

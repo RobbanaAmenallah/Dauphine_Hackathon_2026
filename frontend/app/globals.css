@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   Design tokens — warm, colourful, accessible educational identity.
+   Text on pastel surfaces always uses the -800 shade (WCAG AA verified).
+   ===================================================================== */
+@theme {
+  --color-brand-50: #f7f3ff;
+  --color-brand-100: #eee7ff;
+  --color-brand-200: #ddd0ff;
+  --color-brand-300: #c3acf7;
+  --color-brand-400: #9f7fe6;
+  --color-brand-500: #8160d6;
+  --color-brand-600: #6941c6;
+  --color-brand-700: #5a35ae;
+  --color-brand-800: #49338c;
+  --color-brand-900: #33245f;
+
+  --color-mint-50: #f1fbf6;
+  --color-mint-100: #e5f7ef;
+  --color-mint-200: #c3ecd9;
+  --color-mint-300: #80d4b2;
+  --color-mint-500: #3fae84;
+  --color-mint-600: #23905f;
+  --color-mint-700: #16794d;
+  --color-mint-800: #105c3a;
+
+  --color-sky-50: #f4faff;
+  --color-sky-100: #eaf5ff;
+  --color-sky-200: #cbe7fb;
+  --color-sky-300: #7ec8f5;
+  --color-sky-500: #3a9ad6;
+  --color-sky-600: #237fb9;
+  --color-sky-700: #1b6494;
+  --color-sky-800: #154d72;
+
+  --color-peach-50: #fff8f4;
+  --color-peach-100: #fff0e8;
+  --color-peach-200: #ffd9c8;
+  --color-peach-300: #ffb59d;
+  --color-peach-500: #f0855f;
+  --color-peach-600: #d9653f;
+  --color-peach-700: #b04a26;
+  --color-peach-800: #8a3a1e;
+
+  --color-sun-50: #fffbeb;
+  --color-sun-100: #fff4d1;
+  --color-sun-200: #ffe7a3;
+  --color-sun-300: #ffd66b;
+  --color-sun-500: #f2b51d;
+  --color-sun-600: #c98a00;
+  --color-sun-700: #8f6200;
+  --color-sun-800: #6b4a00;
+
+  --color-cream: #fffdf7;
+  --color-cream-200: #fbf6ea;
+  --color-surface: #ffffff;
+  --color-ink: #243047;
+  --color-ink-soft: #526078;
+  --color-ink-faint: #6b7890;
+  --color-line: #ebe6f2;
+  --color-line-strong: #d6d0e2;
+  --color-success: #16794d;
+  --color-danger: #b42318;
+  --color-danger-50: #fef3f2;
+
+  --radius-card: 1.25rem;
+  --radius-control: 0.875rem;
+
+  --shadow-soft: 0 1px 2px rgba(36, 48, 71, 0.04), 0 4px 14px -6px rgba(73, 51, 140, 0.12);
+  --shadow-lift: 0 2px 4px rgba(36, 48, 71, 0.05), 0 18px 40px -18px rgba(73, 51, 140, 0.35);
+  --shadow-glow: 0 10px 30px -10px rgba(105, 65, 198, 0.55);
+
+  --font-sans: var(--font-jakarta), var(--font-tajawal), ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-pop: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+  --animate-rise: rise 0.5s ease-out both;
+  --animate-wiggle: wiggle 2.8s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes rise {
+    0% { transform: translateY(12px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-4deg); }
+    75% { transform: rotate(4deg); }
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ------------------------------------------------------------- Arabic / RTL */
+html[dir="rtl"] {
+  --font-sans: var(--font-tajawal), var(--font-jakarta), ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
+}
+html[dir="rtl"] body {
+  line-height: 1.8;
+  font-size: 1.0625rem; /* Tajawal has a small x-height: 17px base keeps Arabic as readable as French */
+}
+/* Letter-spacing breaks Arabic cursive joining: always neutralise it in RTL. */
+html[dir="rtl"] *,
+html[dir="rtl"] *::before,
+html[dir="rtl"] *::after {
+  letter-spacing: 0 !important;
+}
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3 {
+  line-height: 1.45;
+}
+/* Directional icons (arrows, chevrons) mirror in RTL; semantic icons never do. */
+html[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+/* Math, codes, e-mails stay left-to-right inside Arabic sentences. */
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* ------------------------------------------------------------- Focus */
+:focus-visible {
+  outline: 3px solid var(--color-brand-600);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+::selection {
+  background: var(--color-brand-200);
+  color: var(--color-ink);
+}
+
+/* ------------------------------------------------------------- Decorative backgrounds */
+.bg-dots {
+  background-image: radial-gradient(rgba(105, 65, 198, 0.12) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+.bg-hero {
+  background:
+    radial-gradient(60% 60% at 85% 10%, rgba(255, 214, 107, 0.28) 0%, transparent 60%),
+    radial-gradient(50% 50% at 10% 20%, rgba(126, 200, 245, 0.25) 0%, transparent 60%),
+    radial-gradient(60% 70% at 50% 100%, rgba(128, 212, 178, 0.22) 0%, transparent 60%),
+    var(--color-cream);
+}
+.bg-adventure {
+  background:
+    radial-gradient(80% 60% at 50% 0%, #dff1ff 0%, transparent 70%),
+    radial-gradient(60% 50% at 100% 100%, #e5f7ef 0%, transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, #fff0e8 0%, transparent 70%),
+    #fffdf7;
+}
+
+/* ------------------------------------------------------------- Skeleton */
+.skeleton {
+  background: linear-gradient(90deg, #f1edf7 0%, #faf7ff 50%, #f1edf7 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 12px;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ------------------------------------------------------------- Accessibility preferences */
+.a11y-high-contrast {
+  --color-ink: #0b1020;
+  --color-ink-soft: #1f2937;
+  --color-ink-faint: #374151;
+  --color-line: #4b5563;
+  --color-line-strong: #111827;
+  --color-cream: #ffffff;
+}
+.a11y-high-contrast .bg-hero,
+.a11y-high-contrast .bg-adventure {
+  background: #ffffff;
+}
+
+.a11y-spacing body,
+.a11y-spacing.a11y-scope {
+  line-height: 1.95;
+  word-spacing: 0.12em;
+}
+html[dir="ltr"].a11y-spacing body,
+html[dir="ltr"] .a11y-spacing.a11y-scope {
+  letter-spacing: 0.03em;
+}
+
+.a11y-calm .decor,
+.a11y-calm.a11y-scope .decor {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+.a11y-reduced-motion *,
+.a11y-reduced-motion *::before,
+.a11y-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media print {
+  .no-print { display: none !important; }
+}

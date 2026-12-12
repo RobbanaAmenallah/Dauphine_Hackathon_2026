@@ -1,0 +1,21 @@
+{
+  "open": "Réglages d'affichage et d'accessibilité",
+  "short": "Affichage",
+  "adultTitle": "Confort de lecture",
+  "adultDescription": "Ces réglages s'appliquent sur cet appareil et sont conservés.",
+  "childTitle": "Mes réglages",
+  "childDescription": "Choisis ce qui t'aide à être bien.",
+  "saveClose": "C'est bon !",
+  "reset": "Réinitialiser",
+  "textSize": "Taille du texte",
+  "highContrast": "Contraste renforcé",
+  "spacing": "Espacement confortable",
+  "reducedMotion": "Réduire les animations",
+  "reduceDistractions": "Réduire les distractions",
+  "reduceDistractionsHint": "Masque les décorations et les illustrations non essentielles.",
+  "calmMode": "Mode calme",
+  "calmModeHint": "Moins de couleurs et de mouvements.",
+  "audio": "Lecture audio des consignes",
+  "transcript": "Afficher le texte de l'audio",
+  "showGuide": "Afficher le guide"
+}

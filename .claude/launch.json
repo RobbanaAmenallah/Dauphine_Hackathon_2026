@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend-qa",
+      "runtimeExecutable": "backend/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--app-dir", "backend", "--host", "127.0.0.1", "--port", "8001"],
+      "env": { "FRONTEND_ORIGIN": "http://127.0.0.1:3100", "PYTHONIOENCODING": "utf-8" },
+      "port": 8001
+    },
+    {
+      "name": "frontend-qa",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "-p", "3100", "-H", "127.0.0.1"],
+      "env": { "NEXT_PUBLIC_API_URL": "http://127.0.0.1:8001" },
+      "port": 3100
+    }
+  ]
+}

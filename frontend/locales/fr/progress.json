@@ -1,0 +1,19 @@
+{
+  "title": "Progrès et observations",
+  "intro": "Des indicateurs simples, issus uniquement des résultats confirmés — jamais de note globale.",
+  "emptyTitle": "Pas encore d'observations",
+  "emptyBody": "Les graphiques apparaîtront après les premiers résultats confirmés.",
+  "completed": "Activités confirmées",
+  "independent": "Réussites en autonomie",
+  "independentHint": "Sans aide importante",
+  "representations": "Représentations essayées",
+  "byRepTitle": "Selon la représentation",
+  "byRepIntro": "Réussites en autonomie, réussites avec aide et essais à reprendre.",
+  "chartAria": "Graphique des résultats selon la représentation",
+  "representation": "Représentation",
+  "legendIndependent": "En autonomie",
+  "legendAssisted": "Avec aide",
+  "legendExploring": "À reprendre",
+  "readable": "En résumé",
+  "history": "Historique récent"
+}

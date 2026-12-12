@@ -1,0 +1,15 @@
+# Root gitignore
+node_modules/
+.next/
+backend/.venv/
+backend/__pycache__/
+backend/.pytest_cache/
+.env
+.env.local
+frontend/.env.local
+*.pyc
+.DS_Store
+
+# Playwright outputs
+frontend/test-results/
+frontend/playwright-report/

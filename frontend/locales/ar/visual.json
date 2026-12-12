@@ -1,0 +1,16 @@
+{
+  "barAria": "شريط مقسّم إلى {parts} أجزاء متساوية، منها {shaded} ملوّنة",
+  "partAria": "الجزء {n} من {parts}",
+  "selected": "مختار",
+  "partsColored": "أجزاء ملوّنة",
+  "circleAria": "قرص مقسّم إلى {parts} أجزاء متساوية، منها {shaded} ملوّنة",
+  "objectsAria_one": "شيء واحد",
+  "objectsAria_two": "شيئان",
+  "objectsAria_few": "{count} أشياء",
+  "objectsAria_many": "{count} شيئًا",
+  "objectsAria_other": "{count} شيء",
+  "objectAria": "الشيء {n}",
+  "objectsChosen": "أشياء مختارة",
+  "groupsAria": "{total} أشياء في {groups} مجموعات متساوية من {per}، مع إبراز {hi} مجموعة",
+  "group": "المجموعة {n}"
+}

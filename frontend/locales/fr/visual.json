@@ -1,0 +1,16 @@
+{
+  "barAria": "Barre partagée en {parts} parts égales dont {shaded} coloriées",
+  "partAria": "Part {n} sur {parts}",
+  "selected": "sélectionnée",
+  "partsColored": "parts coloriées",
+  "circleAria": "Disque partagé en {parts} parts égales dont {shaded} coloriées",
+  "objectsAria_one": "{count} objet",
+  "objectsAria_two": "{count} objets",
+  "objectsAria_few": "{count} objets",
+  "objectsAria_many": "{count} objets",
+  "objectsAria_other": "{count} objets",
+  "objectAria": "Objet {n}",
+  "objectsChosen": "objets choisis",
+  "groupsAria": "{total} objets en {groups} groupes égaux de {per}, {hi} groupe(s) mis en évidence",
+  "group": "Groupe {n}"
+}

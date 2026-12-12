@@ -1,0 +1,9 @@
+{
+  "listen": "Écouter",
+  "stop": "Arrêter",
+  "repeat": "Réécouter",
+  "muted": "Son coupé",
+  "mute": "Couper le son",
+  "unsupported": "La lecture audio n'est pas disponible sur cet appareil.",
+  "transcript": "Texte lu"
+}

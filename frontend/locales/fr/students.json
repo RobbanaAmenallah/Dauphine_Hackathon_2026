@@ -1,0 +1,13 @@
+{
+  "title": "Suivi des élèves",
+  "intro": "Profils éducatifs partagés avec l'accord des familles — sans donnée médicale.",
+  "emptyTitle": "Aucun élève relié",
+  "emptyBody": "Reliez un élève depuis « Mes classes » avec le code d'invitation de sa famille.",
+  "listAria": "Liste des élèves",
+  "recosTitle": "Suggestions à valider",
+  "noRecos": "Aucune suggestion pour le moment.",
+  "obsTitle": "Observation en classe",
+  "obsPlaceholder": "ex. A réussi seul avec la barre de fractions.",
+  "obsShare": "Partager avec la famille",
+  "obsShared": "Observation partagée avec la famille."
+}

@@ -1,0 +1,15 @@
+{
+  "aria": "Boucle d'adaptation continue",
+  "exercise": "Exercice",
+  "exerciseHint": "Un devoir adapté au profil de l'enfant.",
+  "answer": "Réponse",
+  "answerHint": "Sur papier ou sur l'appareil du parent.",
+  "observation": "Observation",
+  "observationHint": "Réussite, aide reçue, temps de réflexion.",
+  "decision": "Décision d'adaptation",
+  "decisionHint": "Garder, changer de représentation ou revoir une base.",
+  "representation": "Nouvelle représentation",
+  "representationHint": "Schéma, objets, étapes ou écoute.",
+  "newExercise": "Nouvel exercice",
+  "newExerciseHint": "Même objectif, présenté autrement."
+}

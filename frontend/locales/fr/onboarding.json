@@ -1,0 +1,100 @@
+{
+  "stepOf": "Étape {step} sur {total}",
+  "progressAria": "Progression de l'inscription",
+  "saveLater": "Enregistrer et reprendre plus tard",
+  "savedForLater": "Progression enregistrée. Vous pourrez reprendre plus tard.",
+  "child": {
+    "title": "Votre enfant",
+    "guide": "Quelques informations simples pour commencer.",
+    "intro": "Ces informations aident à préparer un espace adapté. Un pseudonyme suffit.",
+    "name": "Prénom ou pseudonyme",
+    "nameHint": "Le vrai nom n'est jamais nécessaire.",
+    "age": "Âge",
+    "grade": "Niveau scolaire",
+    "curriculum": "Programme scolaire",
+    "language": "Langue préférée pour les activités",
+    "languageHint": "Les fiches et l'aventure seront proposées dans cette langue. Vous pourrez la changer à tout moment.",
+    "companion": "Compagnon d'aventure"
+  },
+  "curriculum": {
+    "tn_national": "Programme national tunisien",
+    "other": "Autre programme"
+  },
+  "avatar": {
+    "owl": "Chouette",
+    "fox": "Renard",
+    "turtle": "Tortue"
+  },
+  "context": {
+    "title": "Ce qui aide déjà",
+    "guide": "Vous connaissez votre enfant mieux que personne.",
+    "accommodations": "Supports et aménagements déjà utiles",
+    "accommodationsHint": "Ces besoins guident les adaptations. La plateforme ne pose jamais de diagnostic.",
+    "barriers": "Ce qui est difficile dans les devoirs habituels",
+    "specialist": "Recommandations de spécialistes",
+    "specialistPlaceholder": "ex. fractionner les consignes, autoriser un support visuel…",
+    "medicalTitle": "Information médicale facultative (strictement privée)",
+    "medicalPlaceholder": "Facultatif — jamais partagé avec l'enseignant ni imprimé",
+    "medicalNote": "Ce champ n'est jamais envoyé à l'IA et ne sert pas à créer un profil automatique."
+  },
+  "acc": {
+    "visual_supports": "Schémas et illustrations claires",
+    "chunked_instructions": "Consignes courtes, étape par étape",
+    "concrete_objects": "Objets concrets à compter ou manipuler",
+    "read_aloud": "Lecture audio des consignes",
+    "readable_spacing": "Texte agrandi et espacé",
+    "reduced_distractions": "Présentation calme, sans surcharge"
+  },
+  "barrier": {
+    "long_texts": "Textes longs difficiles à lire",
+    "multi_step": "Consignes à plusieurs étapes",
+    "abstract_notation": "Notations mathématiques abstraites",
+    "visual_distractions": "Sensibilité aux distractions visuelles",
+    "handwriting_fatigue": "Fatigue en écrivant à la main",
+    "audio_needed": "Besoin d'entendre les consignes"
+  },
+  "interest": {
+    "drawing": "Dessin",
+    "animals": "Animaux",
+    "cooking": "Cuisine",
+    "football": "Football",
+    "music": "Musique",
+    "space": "Espace",
+    "nature": "Nature",
+    "building": "Construction",
+    "stories": "Histoires"
+  },
+  "strengths": {
+    "title": "Forces et intérêts",
+    "guide": "Les exercices peuvent s'appuyer sur ce qu'aime votre enfant.",
+    "interests": "Centres d'intérêt de {name}",
+    "qualities": "Forces et qualités",
+    "commaHint": "Séparez les éléments par des virgules.",
+    "qualitiesPlaceholder": "ex. curieuse, bonne mémoire visuelle, persévérante",
+    "activities": "Activités préférées à la maison",
+    "activitiesPlaceholder": "ex. coloriage, puzzles, cuisiner ensemble",
+    "difficulties": "Difficultés observées à la maison ou à l'école",
+    "difficultiesPlaceholder": "ex. comprend très bien à l'oral mais bloque devant une page dense"
+  },
+  "privacy": {
+    "title": "Confidentialité et partage",
+    "guide": "Vous choisissez ce que l'enseignant peut voir.",
+    "intro": "Ces choix s'appliqueront quand vous transmettrez un code d'invitation à l'enseignant.",
+    "shareEdu": "Partager les aménagements et les difficultés scolaires",
+    "shareEduHint": "L'enseignant voit quels supports aident votre enfant.",
+    "shareObs": "Partager mes observations",
+    "shareObsHint": "Vous choisissez toujours la visibilité de chaque observation.",
+    "medical": "Les informations médicales restent privées : jamais visibles par l'enseignant, jamais imprimées. Vous pouvez retirer l'accès de l'enseignant à tout moment."
+  },
+  "adventure": {
+    "title": "L'aventure de découverte",
+    "guide": "Tout est prêt !",
+    "heading": "Prêt pour l'aventure avec {name} !",
+    "body": "Quatre petites missions (environ 5 minutes) sur votre appareil, à côté de votre enfant. Elles montrent quelles présentations — texte, schéma, objets ou écoute — le mettent le plus à l'aise.",
+    "noTimer": "Pas de chronomètre",
+    "noScore": "Pas de note",
+    "pause": "Pause à tout moment",
+    "start": "Lancer l'aventure",
+    "later": "Plus tard — voir le profil"
+  }
+}

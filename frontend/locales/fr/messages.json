@@ -1,0 +1,15 @@
+{
+  "titleParent": "Messages avec l'enseignant",
+  "titleTeacher": "Messages avec les familles",
+  "intro": "Des échanges directs et confidentiels autour du parcours de l'enfant.",
+  "chooseStudent": "Élève",
+  "noTeacherTitle": "Aucun enseignant relié pour le moment",
+  "noTeacherBody": "Créez un code d'invitation depuis le profil de votre enfant et partagez-le avec son enseignant.",
+  "noParentTitle": "Aucune famille reliée pour cet élève",
+  "noParentBody": "Les familles apparaissent ici après l'utilisation d'un code d'invitation.",
+  "conversation": "Conversation",
+  "start": "Commencez la conversation ci-dessous.",
+  "write": "Votre message",
+  "placeholder": "Écrire un message…",
+  "languageNote": "Les messages s'affichent dans la langue où ils ont été écrits."
+}

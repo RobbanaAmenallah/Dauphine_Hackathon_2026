@@ -1,0 +1,23 @@
+{
+  "intro": "Fiches de 4e année primaire en mathématiques, à adapter pour chaque enfant.",
+  "searchPlaceholder": "Rechercher une notion, un titre…",
+  "resourceLanguage": "Langue de la ressource",
+  "chapters": "Chapitres",
+  "allChapters": "Tous les chapitres",
+  "adaptFor": "Adapter pour",
+  "requestAdapted": "Obtenir une fiche adaptée",
+  "needChild": "Créez d'abord le profil d'un enfant.",
+  "adapted": "Fiche adaptée prête !",
+  "demoSource": "Ressource de démonstration — non officielle",
+  "emptyTitle": "Aucune ressource trouvée",
+  "emptyBody": "Essayez une autre recherche ou un autre chapitre.",
+  "graphTitle": "Notions préalables",
+  "graphIntro": "Quand une notion pose difficulté, la plateforme peut proposer de revoir la notion qui la précède.",
+  "prerequisiteOf": "est un préalable de",
+  "chapter": {
+    "Fractions": "Fractions",
+    "Opérations": "Opérations",
+    "Nombres": "Nombres",
+    "Résolution_de_problèmes": "Résolution de problèmes"
+  }
+}
