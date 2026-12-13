@@ -86,8 +86,23 @@ The suite covers the localization scenarios (FR⇄AR switch, persistence, RTL la
 Arabic validation errors, dictionary parity) and the full workflow in French and in Arabic; it also refreshes
 the QA screenshots in `docs/screenshots/`.
 
+## Initial educational assessment (« Le monde des découvertes »)
+
+Parent questionnaire → unscored calibration → six illustrated worlds with a deterministic adaptive engine
+→ Individual Learning Profile (immutable baseline + evolving current profile) → FR/AR PDF reports
+(parent full / teacher summary) → consumed by the homework adaptation engine.
+
+- API: `/api/initial-assessment/*` (`backend/app/api/initial_assessment.py`)
+- Engine, activity bank, profile, report: `backend/app/services/assessment/`
+- Migration: `supabase/migrations/20261213000002_initial_assessment_v2.sql`
+- UI: `/parent/assessment/{childId}/questionnaire`, `/child/assessment/{childId}`, `/parent/assessment/{childId}/results`
+- Spec & traceability: [docs/initial-assessment-spec.md](docs/initial-assessment-spec.md)
+- Fictional demo: parent `parent.lina@demo.edu.tn` → child « Yasmine (fictive) » (completed assessment, dashboard, PDFs);
+  Lina is left un-assessed for a live demo.
+
 ## Documentation
 
+- [docs/initial-assessment-spec.md](docs/initial-assessment-spec.md) — Initial assessment: activities, adaptive policy, observation schema, limits, items needing professional review.
 - [docs/architecture.md](docs/architecture.md) — System architecture, security, RLS, and PDF pipeline.
 - [docs/api-contracts.md](docs/api-contracts.md) — Versioned web ↔ AI contracts and ownership boundaries.
 - [docs/demo-guide.md](docs/demo-guide.md) — Hackathon jury walkthrough.

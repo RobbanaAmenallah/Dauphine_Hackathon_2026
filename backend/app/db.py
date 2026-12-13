@@ -215,6 +215,8 @@ class InMemoryDB:
     unique_keys = {
         "exercise_attempts": ["idempotency_key"],
         "assessment_responses": ["idempotency_key"],
+        "assessment_observations": ["idempotency_key"],
+        "parent_questionnaire_responses": ["child_id"],
         "teacher_invitations": ["token_hash"],
         "child_logins": ["login_id", "child_id"],
         "child_sessions": ["token_hash"],

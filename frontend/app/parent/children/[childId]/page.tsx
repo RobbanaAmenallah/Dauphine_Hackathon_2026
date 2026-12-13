@@ -184,11 +184,19 @@ export default function ParentChildProfilePage() {
             )}
             <p className="text-sm text-ink-soft">{t("profile.disclaimer")}</p>
           </div>
-          <Link href={`/child/assessment/${c.id}`} className="relative">
-            <Button variant="sun" size="lg">
-              <Sparkles className="h-5 w-5" aria-hidden="true" /> {t("parent.launchAdventure")}
-            </Button>
-          </Link>
+          <div className="relative flex flex-col gap-2">
+            <Link href={`/child/assessment/${c.id}`}>
+              <Button variant="sun" size="lg" className="w-full">
+                <Sparkles className="h-5 w-5" aria-hidden="true" /> {t("parent.launchAdventure")}
+              </Button>
+            </Link>
+            <Link href={`/parent/assessment/${c.id}/questionnaire`}>
+              <Button variant="outline" size="sm" className="w-full">{t("adventure.openQuestionnaire")}</Button>
+            </Link>
+            <Link href={`/parent/assessment/${c.id}/results`}>
+              <Button variant="soft" size="sm" className="w-full">{t("results.eyebrow")}</Button>
+            </Link>
+          </div>
         </Card>
 
         <div className="grid lg:grid-cols-12 gap-6">

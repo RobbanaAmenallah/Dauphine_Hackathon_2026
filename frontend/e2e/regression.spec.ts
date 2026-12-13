@@ -66,49 +66,60 @@ for (const loc of ["fr", "ar"] as const) {
       await shot(page, `05b-onboarding-${loc}`);
 
       await openChildPage(page, `/child/assessment/${LINA_ID}`);
-      await expect(page.getByRole("heading", { name: L(loc, "child.welcome") })).toBeVisible();
-      await shot(page, `09-game-welcome-${loc}`);
-      await page.getByRole("button", { name: L(loc, "child.start") }).click();
+      await expect(page.getByRole("heading", { name: L(loc, "adventure.handoffTitle").split("{")[0].trim(), exact: false })).toBeVisible();
+      await page.getByRole("button", { name: L(loc, "adventure.giveDevice") }).click();
+      const letsGo = page.getByRole("button", { name: L(loc, "adventure.letsGo") });
+      const nextMission = page.getByRole("button", { name: L(loc, "adventure.nextMission") });
+      await expect(letsGo.or(nextMission)).toBeVisible();
+      if (await letsGo.isVisible()) {
+        await shot(page, `09-game-welcome-${loc}`);
+        await letsGo.click();
+        // Unscored calibration tutorial
+        await page.getByRole("button", { name: L(loc, "adventure.bigStar") }).click();
+        await page.getByRole("button", { name: L(loc, "adventure.obj_ball") }).click();
+        await page.getByRole("button", { name: L(loc, "adventure.iHear"), exact: true }).click();
+        await page.getByRole("button", { name: L(loc, "adventure.continue") }).click();
+        await page.getByRole("button", { name: L(loc, "adventure.toTheMap") }).click();
+      }
+      await expect(page.getByRole("button", { name: L(loc, "adventure.nextMission") })).toBeVisible();
+      await shot(page, `10-game-map-${loc}`);
+      await page.getByRole("button", { name: L(loc, "adventure.nextMission") }).click();
 
       let feedbackShot = false;
-      for (let i = 0; i < 8; i++) {
-        const handback = page.getByText(L(loc, "child.handback"));
-        if (await handback.isVisible().catch(() => false)) break;
-        const open = page.getByRole("button", { name: new RegExp(L(loc, "child.openIsland").split("{")[0].trim()) });
-        await expect(open).toBeVisible();
-        if (i === 0) await shot(page, `10-game-map-${loc}`);
-        await open.click();
-        const choices = page.getByRole("radiogroup", { name: L(loc, "child.answerChoices") });
-        if (await choices.isVisible().catch(() => false)) {
-          await choices.getByRole("radio").first().click();
-          if (i === 0) await shot(page, `10b-game-mission-${loc}`);
-          await page.getByRole("button", { name: L(loc, "child.check") }).click();
-        } else {
-          await page.getByRole("button", { name: L(loc, "child.help") }).click();
-          await expect(page.getByText(L(loc, "child.hintTitle"))).toBeVisible();
-          await page.getByRole("button", { name: L(loc, "child.skip") }).click();
+      for (let i = 0; i < 40; i++) {
+        if (await page.getByRole("button", { name: L(loc, "adventure.giveBack") }).isVisible().catch(() => false)) break;
+        if (await page.getByRole("button", { name: L(loc, "adventure.resume") }).isVisible().catch(() => false)) {
+          await page.getByRole("button", { name: L(loc, "adventure.resume") }).click();
+          continue;
         }
-        const status = page.getByRole("status").filter({ has: page.getByRole("heading") });
-        await expect(status).toBeVisible();
-        const fbText = await status.getByRole("heading").innerText();
-        const allowed = ["correct", "incorrect", "skipped", "unclear", "duplicate"].map((c) => L(loc, `child.fb.${c}`));
-        expect(allowed).toContain(fbText.trim());
+        const done = page.getByRole("button", { name: L(loc, "adventure.done") });
+        await expect(done).toBeVisible();
+        const radios = page.locator("main [role=radiogroup] [role=radio]");
+        if (await radios.count()) {
+          await radios.first().click();
+          if (i === 0) await shot(page, `10b-game-mission-${loc}`);
+          await done.click();
+        } else {
+          // Skipping is never counted as a failure.
+          await page.getByRole("button", { name: L(loc, "adventure.skip") }).click();
+        }
+        const cont = page.getByRole("button", { name: L(loc, "adventure.continue") });
+        await expect(cont).toBeVisible();
         if (!feedbackShot) {
           await shot(page, `13-game-feedback-${loc}`);
           feedbackShot = true;
         }
-        await page.getByRole("button", { name: L(loc, "common.continue") }).click();
+        await cont.click();
       }
-      await expect(page.getByText(L(loc, "child.handback"))).toBeVisible();
-      await page.getByRole("button", { name: L(loc, "child.pref.images") }).click();
+      await page.getByRole("button", { name: L(loc, "adventure.giveBack") }).click();
       await shot(page, `14-game-completion-${loc}`);
-      await page.getByRole("button", { name: L(loc, "child.iAmAdult") }).click();
-      await page.getByRole("button", { name: L(loc, "child.seeSummary") }).click();
-      await expect(page.getByRole("heading", { name: L(loc, "child.summaryTitle").replace("{name}", loc === "ar" ? "\u2068Lina\u2069" : "Lina") })).toBeVisible();
+      await page.getByRole("button", { name: L(loc, "adventure.seeResults") }).click();
+      await page.waitForURL(/\/parent\/assessment\/.+\/results/);
+      await expect(page.getByRole("heading", { name: L(loc, "results.title").replace("{name}", loc === "ar" ? "\u2068Lina\u2069" : "Lina"), exact: false })).toBeVisible();
       await expectNoMissingKeys(page);
       const body = await page.locator("body").innerText();
       expect(body).not.toMatch(/diagnosti(c|que)\s*:|TDAH|dyslexie\s+confirm/i);
-      expect(body).not.toMatch(/\d{1,3}\s?%/); // no mastery percentages
+      expect(body).not.toMatch(/\d{1,3}\s?%/); // no scores, no mastery percentages
       await shot(page, `16-adult-summary-${loc}`);
     });
 

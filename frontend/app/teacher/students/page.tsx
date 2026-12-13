@@ -9,6 +9,7 @@ import { AccommodationChips, Badge, Button, Card, EmptyState, ForeignText, PageH
 import { GuideCharacter } from "@/components/math-visuals";
 import { RecommendationCard, type Recommendation } from "@/components/recommendation-card";
 import { apiFetch } from "@/lib/api";
+import { TeacherAssessmentSummary } from "@/components/assessment/teacher-summary";
 import { useErrorText, useI18n } from "@/lib/i18n";
 
 interface Student {
@@ -161,6 +162,8 @@ function TeacherStudentsInner() {
                     <AccommodationChips items={profile.accessibility?.required_accommodations} />
                   </div>
                 </Card>
+
+                <TeacherAssessmentSummary childId={profile.child.id} />
 
                 <section className="space-y-3">
                   <h3 className="text-lg font-extrabold flex items-center gap-2">

@@ -239,6 +239,76 @@ def seed_domain_data(db: DB) -> None:
             pass
 
 
+DEMO_ASSESSMENT_CHILD = {
+    "id": "33333333-3333-4333-8333-333333333334", "parent_id": "22222222-2222-4222-8222-222222222221",
+    "pseudonym": "Yasmine (fictive)", "age": 8, "grade": "3e année primaire", "preferred_language": "fr", "avatar": "owl",
+    "interests": ["animaux", "histoires illustrées"], "share_educational_context": True, "onboarding_completed": False, "onboarding_step": 1,
+    "current_objective_concept_id": "fraction_of_quantity",
+}
+DEMO_QUESTIONNAIRE = {
+    "context": {"pseudonym": "Yasmine (fictive)", "age": 8, "grade": "3e année primaire", "preferred_language": "fr",
+                "subjects": ["math", "reading", "arabic"], "diagnosis": "Dyslexie (diagnostic externe — donnée fictive)",
+                "existing_accommodations": ["Consignes lues à voix haute", "Temps supplémentaire"],
+                "specialist_recommendations": "Orthophoniste : privilégier des consignes courtes et aérées (donnée fictive)."},
+    "school_difficulties": ["reading_instructions", "math", "multi_step"],
+    "difficulty_note": "Les longues consignes écrites en mathématiques la bloquent ; elle comprend mieux avec un dessin.",
+    "strengths": {"interests": ["animaux", "histoires illustrées", "dessin"], "favorite_activities": ["puzzles", "coloriage"],
+                  "independent_activities": "Range ses jouets et prépare son goûter seule.",
+                  "home_strategies": "Dessiner le problème avant de calculer."},
+    "accessibility": ["short_instructions", "extra_time", "breaks", "larger_text"],
+    "autonomy": {"schoolbag": "with_help", "start_homework": "with_help", "routines": "independent", "ask_help": "sometimes"},
+    "priorities": ["math_understanding", "homework_independence", "confidence"],
+}
+
+
+def seed_initial_assessment_demo(db: DB) -> None:
+    """Fictional end-to-end initial assessment (clearly labelled demo data), played through the real API functions."""
+    from app.api import initial_assessment as ia
+    from app.security.auth import CurrentUser
+
+    if db.table("individual_learning_profiles").select("id").eq("child_id", DEMO_ASSESSMENT_CHILD["id"]).execute().data:
+        return
+    db.table("children").upsert(DEMO_ASSESSMENT_CHILD, on_conflict="id").execute()
+    db.table("classroom_memberships").upsert({"id": "55555555-5555-4555-8555-555555555554", "classroom_id": "44444444-4444-4444-8444-444444444441",
+                                              "child_id": DEMO_ASSESSMENT_CHILD["id"], "status": "active"}, on_conflict="id").execute()
+    parent = CurrentUser(id=DEMO_ACCOUNTS[1]["id"], role="parent", display_name=DEMO_ACCOUNTS[1]["display_name"], locale="fr", email=DEMO_ACCOUNTS[1]["email"])
+    cid = DEMO_ASSESSMENT_CHILD["id"]
+    ia.save_questionnaire(cid, ia.QuestionnaireBody(current_step=7, completed=True, answers=DEMO_QUESTIONNAIRE), parent, db)
+    sid = ia.start_or_resume(ia.StartBody(child_id=cid, display_mode="adventure"), parent, db)["session"]["id"]
+    ia.calibration(sid, ia.CalibrationBody(interaction_mode="tap", checks={"large_button": True, "next_screen": True, "select_object": True,
+                                                                           "audio_heard": True, "language_ok": True}), parent, db)
+    ia.comfort(sid, ia.ComfortBody(chosen_screen="adventure", wants_audio=True, larger_text=True), parent, db)
+    for i in range(30):
+        nxt = ia.next_activity(sid, ia.NextBody(), parent, db)
+        if nxt["decision"]["action"] != "present":
+            break
+        act = nxt["activity"]
+        exp = db.table("assessment_sessions").select("*").eq("id", sid).maybe_single().execute().data["current_activity"]["expected"]
+        assistance, replays, answer = "none", 0, None
+        if "choice" in exp:
+            answer = {"choice": exp["choice"]}
+        elif "count" in exp:
+            answer = {"count": exp["count"]}
+        elif "sequence" in exp:
+            answer = {"sequence": exp["sequence"], "interaction_errors": 1 if act["game"] == "connect_stars" else 0}
+        elif "selected" in exp:
+            answer = {"selected": exp["selected"]}
+        elif "pairs" in exp:
+            answer = {"pairs_found": exp["pairs"], "flips": 9}
+        if act["game"] == "math_task" and act["format"] == "text":
+            assistance, replays = "clarification", 2           # asks for the written instruction to be clarified
+        if act["game"] == "schoolbag" and i < 10:
+            answer = {"selected": exp["selected"][:-1]}         # forgets one item
+            assistance = "hint"
+        if act["game"] == "find_object" and act["difficulty"] > 1:
+            replays = 1
+        ia.submit_observation(sid, ia.ObservationBody(activity_id=act["activity_id"], answer=answer, assistance_level=assistance,
+                                                      instruction_replays=replays, response_ms=45000 + i * 3000,
+                                                      idempotency_key=f"demo-yasmine-{i}"), parent, db, "fr")
+    ia.complete(sid, ia.CompleteBody(parent_observation="Yasmine était très motivée par les animaux (observation fictive)."), parent, db, DemoAIService(), "fr")
+    ia.set_sharing(cid, ia.SharingBody(share_teacher_summary=True), parent, db)
+
+
 def populate_local_dev_db(db: InMemoryDB) -> None:
     for acc in DEMO_ACCOUNTS:
         db.table("profiles").upsert({
@@ -246,6 +316,7 @@ def populate_local_dev_db(db: InMemoryDB) -> None:
             "locale": "fr", "school_name": acc.get("school_name"), "onboarding_completed": True,
         }, on_conflict="id").execute()
     seed_domain_data(db)
+    seed_initial_assessment_demo(db)
 
 
 if __name__ == "__main__":
@@ -259,4 +330,5 @@ if __name__ == "__main__":
         except Exception:
             pass
     seed_domain_data(db)
+    seed_initial_assessment_demo(db)
     print("Seeded fictional demo data into Supabase successfully.")

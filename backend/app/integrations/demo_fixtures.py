@@ -111,6 +111,9 @@ def _answer_from_correction(text: str | None) -> str | None:
 def _choose_representation(req: GenerationRequest) -> str:
     if req.target_representation:
         return req.target_representation
+    suggested = (req.child.learning_profile or {}).get("suggested_representation")
+    if suggested and (req.child.learning_profile or {}).get("evidence_strength") in ("limited", "consistent"):
+        return suggested
     acc = set(req.child.required_accommodations) | set(req.child.stated_content_preferences)
     if "concrete_objects" in acc:
         return "objects"
@@ -221,7 +224,13 @@ class DemoAIService:
         correction = _L(lang, f"{n} ÷ {b} = {per} ; {per} × {a} = {answer}.", f"{n} ÷ {b} = {per} ؛ {per} × {a} = {answer}.")
         label = _rep_label(lang, rep)
         if req.generation_mode == "adaptation":
-            why = _L(lang,
+            lp = req.child.learning_profile or {}
+            if lp.get("suggested_representation") == rep and not req.target_representation:
+                why = _L(lang,
+                         f"Démonstration : présentation « {label} » choisie d'après le profil d'apprentissage (évaluation initiale : plusieurs activités comparables réussies en autonomie avec ce support). Recommandation provisoire. L'objectif et la réponse restent ceux de l'exercice original.",
+                         f"عرض تجريبي: تمّ اختيار طريقة العرض «{label}» انطلاقًا من ملف التعلّم (التقييم الأولي: عدّة أنشطة مماثلة أُنجزت باستقلالية بهذا السند). توصية أولية. يبقى الهدف والإجابة كما في التمرين الأصلي.")
+            else:
+                why = _L(lang,
                      f"Démonstration : présentation « {label} » choisie à partir des besoins d'accessibilité déclarés et des observations disponibles. L'objectif et la réponse restent ceux de l'exercice original.",
                      f"عرض تجريبي: تمّ اختيار طريقة العرض «{label}» انطلاقًا من احتياجات الإتاحة المصرّح بها والملاحظات المتاحة. يبقى الهدف والإجابة كما في التمرين الأصلي.")
         else:

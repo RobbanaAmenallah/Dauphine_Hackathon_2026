@@ -81,6 +81,14 @@ def record_confirmed_attempt(
         rec = db.table("educational_recommendations").select("*").eq("triggered_by_attempt", att["id"]).maybe_single().execute()
         return {"attempt": att, "recommendation": rec.data if rec else None, "next_variant": None, "duplicate": True, "ai_error": None}
 
+    # Continuous update of the CURRENT learning profile (the initial baseline stays unchanged).
+    try:
+        from app.api.initial_assessment import refresh_current_profile
+
+        refresh_current_profile(db, child["id"])
+    except Exception:  # noqa: BLE001 - profile refresh must never block attempt recording
+        pass
+
     if observation:
         db.table("parent_teacher_observations").insert({
             "child_id": child["id"],

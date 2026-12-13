@@ -32,11 +32,37 @@ def child_context(db: DB, child: dict) -> ChildContext:
         accessibility={k: p.get(k) for k in ("text_scale", "comfortable_spacing", "audio_enabled", "reduced_motion", "quiet_mode", "high_contrast") if k in p},
         stated_content_preferences=child.get("stated_content_preferences") or [], interests=child.get("interests") or [],
         profile_version=child.get("profile_version", 1),
+        learning_profile=learning_profile_hints(db, child["id"]),
     )
 
 
+def learning_profile_hints(db: DB, child_id: str) -> dict:
+    """Adaptation hints from the CURRENT Individual Learning Profile (initial assessment + confirmed homework)."""
+    rows = (db.table("individual_learning_profiles").select("*").eq("child_id", child_id).eq("kind", "current")
+            .order("version", desc=True).limit(1).execute().data)
+    if not rows:
+        return {}
+    p = rows[0].get("profile") or {}
+    hints = dict(p.get("adaptation_hints") or {})
+    hints["profile_version"] = rows[0].get("version")
+    hints["objectives"] = [o.get("code") for o in p.get("objectives") or []]
+    return hints
+
+
 def observation_summaries(db: DB, child_id: str) -> list[ObservationSummary]:
-    return [ObservationSummary(**o) for o in representation_observations(attempts_for(db, child_id))]
+    """Confirmed homework attempts + comparable observations from the initial assessment baseline."""
+    out = [ObservationSummary(**o) for o in representation_observations(attempts_for(db, child_id))]
+    rows = (db.table("individual_learning_profiles").select("*").eq("child_id", child_id).eq("kind", "initial_baseline")
+            .order("created_at", desc=True).limit(1).execute().data)
+    if rows:
+        from app.services.assessment.profile import representation_hint_observations
+
+        for o in representation_hint_observations(rows[0].get("profile") or {}):
+            try:
+                out.append(ObservationSummary(**o))
+            except Exception:  # noqa: BLE001 - skip rows that do not fit the v1 contract
+                continue
+    return out
 
 
 def cache_key(*parts) -> str:

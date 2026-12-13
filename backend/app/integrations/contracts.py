@@ -194,6 +194,9 @@ class ChildContext(Strict):
     stated_content_preferences: list[str] = []
     interests: list[str] = []
     profile_version: int = 1
+    # Optional, backward-compatible: educational adaptation hints from the Individual Learning Profile
+    # (suggested_representation only when evidence is sufficient; never a diagnosis or a score).
+    learning_profile: dict = {}
 
 
 class ObservationSummary(Strict):
