@@ -7,6 +7,7 @@ import {
   BarChart3,
   Bell,
   BookOpen,
+  Bot,
   FileText,
   GraduationCap,
   Home,
@@ -17,7 +18,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { useAuth } from "@/lib/auth";
+import { useAuth, homeFor } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { apiFetch } from "@/lib/api";
 import { Owl } from "./illustrations";
@@ -44,10 +45,15 @@ const PARENT_NAV: NavItem[] = [
   { href: "/parent", labelKey: "common.nav.overview", icon: Home, tint: "bg-brand-100 text-brand-700" },
   { href: "/parent/children", labelKey: "common.nav.children", icon: Users, tint: "bg-peach-100 text-peach-800" },
   { href: "/parent/homework", labelKey: "common.nav.homework", icon: FileText, tint: "bg-sky-100 text-sky-800" },
+  { href: "/parent/adaptive", labelKey: "common.nav.adaptive", icon: Bot, tint: "bg-mint-100 text-mint-800" },
   { href: "/parent/library", labelKey: "common.nav.library", icon: BookOpen, tint: "bg-sun-100 text-sun-800" },
   { href: "/parent/progress", labelKey: "common.nav.progress", icon: BarChart3, tint: "bg-mint-100 text-mint-800" },
   { href: "/parent/messages", labelKey: "common.nav.messages", icon: MessageSquare, tint: "bg-candy-100 text-candy-800" },
   { href: "/parent/settings", labelKey: "common.nav.settings", icon: Settings, tint: "bg-white text-ink-soft" },
+];
+
+const PRO_NAV: NavItem[] = [
+  { href: "/pro", labelKey: "common.nav.proChildren", icon: Users, tint: "bg-brand-100 text-brand-700" },
 ];
 
 const TEACHER_NAV: NavItem[] = [
@@ -56,21 +62,23 @@ const TEACHER_NAV: NavItem[] = [
   { href: "/teacher/students", labelKey: "common.nav.students", icon: Users, tint: "bg-peach-300/30 text-peach-100" },
   { href: "/teacher/assignments", labelKey: "common.nav.homework", icon: FileText, tint: "bg-mint-300/30 text-mint-100" },
   { href: "/teacher/resources", labelKey: "common.nav.library", icon: BookOpen, tint: "bg-sun-300/30 text-sun-100" },
+  { href: "/teacher/textbooks", labelKey: "common.nav.books", icon: BookOpen, tint: "bg-sun-300/30 text-sun-100" },
+  { href: "/teacher/studio", labelKey: "common.nav.studio", icon: Bot, tint: "bg-mint-300/30 text-mint-100" },
   { href: "/teacher/messages", labelKey: "common.nav.messages", icon: MessageSquare, tint: "bg-candy-300/30 text-candy-100" },
   { href: "/teacher/settings", labelKey: "common.nav.settings", icon: Settings, tint: "bg-white/10 text-white/90" },
 ];
 
-function Brand({ role, onDark }: { role: "parent" | "teacher"; onDark?: boolean }) {
+function Brand({ role, onDark }: { role: "parent" | "teacher" | "professional"; onDark?: boolean }) {
   const { t } = useI18n();
   return (
-    <Link href={`/${role}`} className="flex items-center gap-3 rounded-2xl focus-visible:outline-offset-4">
+    <Link href={role === "professional" ? "/pro" : `/${role}`} className="flex items-center gap-3 rounded-2xl focus-visible:outline-offset-4">
       <span className={cn("grid place-items-center w-12 h-12 rounded-2xl shadow-soft", onDark ? "bg-white" : "bg-white")}>
         <Owl size={40} mood="welcome" />
       </span>
       <span className="min-w-0">
         <span className={cn("block text-[0.98rem] font-extrabold truncate", onDark ? "text-white" : "text-ink")}>{t("common.appName")}</span>
         <span className={cn("block text-xs font-semibold", onDark ? "text-sun-300" : "text-brand-700")}>
-          {t(role === "parent" ? "common.parentSpace" : "common.teacherSpace")}
+          {t(role === "parent" ? "common.parentSpace" : role === "teacher" ? "common.teacherSpace" : "common.proSpace")}
         </span>
       </span>
     </Link>
@@ -83,7 +91,7 @@ function NavList({ items, role, onNavigate, onDark }: { items: NavItem[]; role: 
   return (
     <ul className="space-y-1.5">
       {items.map((item) => {
-        const active = item.href === `/${role}` ? pathname === item.href : pathname.startsWith(item.href);
+        const active = item.href === (role === "professional" ? "/pro" : `/${role}`) ? pathname === item.href : pathname.startsWith(item.href);
         const Icon = item.icon;
         return (
           <li key={item.href}>
@@ -227,7 +235,7 @@ function NotificationsMenu() {
   );
 }
 
-export function WorkspaceShell({ role, children }: { role: "parent" | "teacher"; children: React.ReactNode }) {
+export function WorkspaceShell({ role, children }: { role: "parent" | "teacher" | "professional"; children: React.ReactNode }) {
   const { user, loading, logout, health } = useAuth();
   const { t, dir } = useI18n();
   const router = useRouter();
@@ -238,13 +246,13 @@ export function WorkspaceShell({ role, children }: { role: "parent" | "teacher";
   useEffect(() => {
     if (!loading) {
       if (!user) router.replace("/auth/login");
-      else if (user.role !== role) router.replace(user.role === "teacher" ? "/teacher" : "/parent");
+      else if (user.role !== role) router.replace(homeFor(user.role));
     }
   }, [loading, user, role, router]);
 
   useEffect(() => setMobileOpen(false), [pathname]);
 
-  const nav = role === "parent" ? PARENT_NAV : TEACHER_NAV;
+  const nav = role === "parent" ? PARENT_NAV : role === "professional" ? PRO_NAV : TEACHER_NAV;
   const dark = role === "teacher"; // teacher navigation: deep violet, clearly differentiated and professional
 
   const doLogout = async () => {
@@ -255,7 +263,7 @@ export function WorkspaceShell({ role, children }: { role: "parent" | "teacher";
   if (loading || !user || user.role !== role) {
     return (
       <div className="relative min-h-screen grid place-items-center" role="status" aria-live="polite">
-        <SceneBackground variant={role} fixed hills={false} />
+        <SceneBackground variant={role === "professional" ? "parent" : role} fixed hills={false} />
         <div className="flex flex-col items-center gap-3 text-ink-soft">
           <Owl size={72} mood="thinking" className="motion-safe:animate-float" />
           <p className="text-sm font-medium">{t("common.loadingSpace")}</p>
@@ -274,7 +282,7 @@ export function WorkspaceShell({ role, children }: { role: "parent" | "teacher";
 
   return (
     <div className="relative isolate min-h-screen flex flex-col">
-      <SceneBackground variant={role} fixed hills={false} />
+      <SceneBackground variant={role === "professional" ? "parent" : role} fixed hills={false} />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-xl focus:shadow-lift"

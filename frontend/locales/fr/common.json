@@ -168,6 +168,11 @@
     "settings": "Paramètres",
     "classes": "Mes classes",
     "students": "Élèves",
-    "resources": "Ressources"
-  }
+    "resources": "Ressources",
+    "studio": "Studio IA",
+    "proChildren": "Enfants suivis",
+    "adaptive": "Apprentissage adaptatif",
+    "books": "Manuels"
+  },
+  "proSpace": "Espace professionnel"
 }

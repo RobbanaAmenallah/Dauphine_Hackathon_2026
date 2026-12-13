@@ -100,6 +100,12 @@ Parent questionnaire → unscored calibration → six illustrated worlds with a 
 - Fictional demo: parent `parent.lina@demo.edu.tn` → child « Yasmine (fictive) » (completed assessment, dashboard, PDFs);
   Lina is left un-assessed for a live demo.
 
+## Moteur adaptatif (BKT + règles + Dual RAG)
+
+Backend `backend/app/engine/`, API `/api/adaptive/*`, interface `/teacher/studio` (AI Transparency Studio).
+Voir [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) (état réel et limites), [ARCHITECTURE.md](ARCHITECTURE.md), [MODEL_CHOICES.md](MODEL_CHOICES.md),
+[RESEARCH_TO_CODE.md](RESEARCH_TO_CODE.md), [SECURITY.md](SECURITY.md), [EVALUATION.md](EVALUATION.md), [DEMO_GUIDE.md](DEMO_GUIDE.md).
+
 ## Documentation
 
 - [docs/initial-assessment-spec.md](docs/initial-assessment-spec.md) — Initial assessment: activities, adaptive policy, observation schema, limits, items needing professional review.

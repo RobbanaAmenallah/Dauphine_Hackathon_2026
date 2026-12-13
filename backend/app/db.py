@@ -220,6 +220,7 @@ class InMemoryDB:
         "teacher_invitations": ["token_hash"],
         "child_logins": ["login_id", "child_id"],
         "child_sessions": ["token_hash"],
+        "adaptive_attempts": ["idempotency_key"],
     }
     text_pk = {"educational_concepts", "assessment_items"}
     defaults = {

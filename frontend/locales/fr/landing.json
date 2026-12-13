@@ -65,5 +65,12 @@
   "finalBody": "Créez votre espace en quelques minutes. Aucune installation n'est nécessaire.",
   "footerAbout": "Projet éducatif développé dans le cadre d'un hackathon « IA pour l'inclusion ».",
   "footerProduct": "La plateforme",
-  "footerNote": "Les contenus générés sont des propositions pédagogiques relues par un enseignant ; ils ne remplacent pas les manuels officiels."
+  "footerNote": "Les contenus générés sont des propositions pédagogiques relues par un enseignant ; ils ne remplacent pas les manuels officiels.",
+  "enginesTitle": "Deux moteurs d'IA, un même programme",
+  "engine1Title": "Manuel personnalisé",
+  "engine1Body": "Un PDF est lu, structuré et indexé ; chaque section est adaptée au profil de l'enfant, puis validée par l'enseignant.",
+  "engine2Title": "Devoirs adaptatifs",
+  "engine2Body": "Chaque réponse est corrigée, la maîtrise estimée (BKT), puis des règles explicites choisissent la prochaine représentation.",
+  "engine3Title": "Supervision par les professionnels",
+  "engine3Body": "Avec l'accord des parents, un pédopsychiatre ou un ergothérapeute peut suivre, valider et encadrer l'adaptation. Aucun diagnostic n'est produit."
 }

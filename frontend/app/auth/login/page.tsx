@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { ArrowRight, GraduationCap, KeyRound, Sparkles, Users } from "lucide-react";
-import { useAuth } from "@/lib/auth";
+import { useAuth, homeFor } from "@/lib/auth";
 import { useErrorText, useI18n } from "@/lib/i18n";
 import { Badge, Button, Card, Input } from "@/components/ui";
 import { AuthLayout } from "@/components/auth-layout";
@@ -13,6 +13,8 @@ import { AuthLayout } from "@/components/auth-layout";
 /** Fictitious demo accounts seeded by the backend (local demo only). */
 const DEMO_USERS = [
   { key: "demoTeacher", email: "enseignante@demo.edu.tn", role: "teacher" as const },
+  { key: "demoPsy", email: "pedopsy@demo.edu.tn", role: "professional" as const },
+  { key: "demoErgo", email: "ergo@demo.edu.tn", role: "professional" as const },
   { key: "demoParentLina", email: "parent.lina@demo.edu.tn", role: "parent" as const },
   { key: "demoParentMehdi", email: "parent.mehdi@demo.edu.tn", role: "parent" as const },
   { key: "demoParentYoussef", email: "parent.youssef@demo.edu.tn", role: "parent" as const },
@@ -52,7 +54,7 @@ export default function LoginPage() {
       } else {
         const me = await login(email, password);
         toast.success(t("auth.welcomeBack", { name: me.display_name }));
-        router.push(me.role === "teacher" ? "/teacher" : "/parent");
+        router.push(homeFor(me.role));
       }
     } catch (err) {
       setErrors({ form: errorText(err) });
@@ -66,7 +68,7 @@ export default function LoginPage() {
     try {
       const me = await login(demoEmail, "DemoPassword2026!");
       toast.success(t("auth.welcomeBack", { name: me.display_name }));
-      router.push(me.role === "teacher" ? "/teacher" : "/parent");
+      router.push(homeFor(me.role));
     } catch (err) {
       toast.error(errorText(err));
     } finally {
@@ -143,7 +145,7 @@ export default function LoginPage() {
               className="group text-start px-3.5 py-2.5 rounded-xl bg-white border border-line hover:border-brand-400 text-sm font-semibold flex items-center gap-3 cursor-pointer transition-colors disabled:opacity-60"
             >
               <span className="grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-700 shrink-0">
-                {u.role === "teacher" ? <GraduationCap className="h-4 w-4" aria-hidden="true" /> : <Users className="h-4 w-4" aria-hidden="true" />}
+                {u.role === "teacher" || u.role === "professional" ? <GraduationCap className="h-4 w-4" aria-hidden="true" /> : <Users className="h-4 w-4" aria-hidden="true" />}
               </span>
               <span className="flex-1">{t(`auth.${u.key}`)}</span>
               <ArrowRight className="h-4 w-4 text-brand-600 rtl-flip transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

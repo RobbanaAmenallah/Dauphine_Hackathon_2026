@@ -84,6 +84,11 @@ export default function ChildHomePage() {
               </div>
             </Card>
 
+            <nav aria-label={t("adaptive.title")} className="grid gap-3 sm:grid-cols-2">
+              <Link href="/child/adaptive" className="rounded-3xl bg-white border-[3px] border-white shadow-soft hover:border-brand-400 p-5 font-bold text-lg">{t("adaptive.title")}</Link>
+              <Link href="/child/textbook" className="rounded-3xl bg-white border-[3px] border-white shadow-soft hover:border-brand-400 p-5 font-bold text-lg">{t("books.readerTitle")}</Link>
+            </nav>
+
             <section className="space-y-3" aria-labelledby="hw-title">
               <h2 id="hw-title" className="text-xl font-extrabold flex items-center gap-2">
                 <BookOpen className="h-5 w-5 text-brand-600" aria-hidden="true" /> {t("childSpace.homeworkTitle")}

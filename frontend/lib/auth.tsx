@@ -7,7 +7,7 @@ import { currentLocale } from "./i18n";
 
 export interface AuthProfile {
   id: string;
-  role: "parent" | "teacher";
+  role: "parent" | "teacher" | "professional";
   display_name: string;
   locale: "fr" | "ar";
   school_name?: string | null;
@@ -198,4 +198,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
 export function useAuth() {
   return useContext(Ctx);
+}
+
+/** Home route of each role. */
+export function homeFor(role: AuthProfile["role"]): string {
+  return role === "teacher" ? "/teacher" : role === "professional" ? "/pro" : "/parent";
 }

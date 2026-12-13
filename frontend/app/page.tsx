@@ -23,7 +23,7 @@ import {
   Users,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import { useAuth } from "@/lib/auth";
+import { useAuth, homeFor } from "@/lib/auth";
 import { Badge, Button, LanguageSwitch, cn } from "@/components/ui";
 import { Illustration, Owl } from "@/components/illustrations";
 import { Cloud, HeroScene, OrganicBlob, Rainbow, SceneBackground, SpeechBubble, WaveDivider } from "@/components/scenery";
@@ -51,7 +51,7 @@ function SectionHeading({ eyebrow, title, intro, center = true }: { eyebrow: str
 export default function LandingPage() {
   const { t } = useI18n();
   const { user } = useAuth();
-  const dashboard = user ? (user.role === "teacher" ? "/teacher" : "/parent") : null;
+  const dashboard = user ? homeFor(user.role) : null;
 
   return (
     <div className="min-h-screen bg-bg-cream text-ink overflow-x-clip">
@@ -251,6 +251,20 @@ export default function LandingPage() {
               <OrganicBlob color="#FFD9C8" shape={2} className="inset-0 w-full h-full" />
               <Illustration name="family" className="relative w-full h-80" />
             </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="engines-title" className="bg-white">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14 space-y-8">
+            <h2 id="engines-title" className="text-3xl font-extrabold text-center">{t("landing.enginesTitle")}</h2>
+            <ul className="grid gap-5 md:grid-cols-3">
+              {(["engine1", "engine2", "engine3"] as const).map((k) => (
+                <li key={k} className="rounded-3xl border-2 border-brand-100 bg-bg-cream p-6">
+                  <h3 className="text-lg font-extrabold">{t(`landing.${k}Title`)}</h3>
+                  <p className="mt-2 text-ink-soft">{t(`landing.${k}Body`)}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

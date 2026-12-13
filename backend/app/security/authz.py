@@ -21,7 +21,8 @@ def forbidden(message: str = "Action non autorisée.") -> HTTPException:
 
 def require_role(user: CurrentUser, role: str) -> None:
     if user.role != role:
-        raise forbidden("Cette action est réservée aux comptes " + ("parents." if role == "parent" else "enseignants."))
+        who = {"parent": "parents.", "teacher": "enseignants.", "professional": "professionnels de santé / ergothérapeutes."}.get(role, "autorisés.")
+        raise forbidden("Cette action est réservée aux comptes " + who)
 
 
 def get_child(db: DB, child_id: str) -> dict | None:

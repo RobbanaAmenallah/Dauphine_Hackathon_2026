@@ -1,0 +1,163 @@
+1
+00:00:01,733 --> 00:00:15,200
+Bienvenue sur Apprendre autrement : une plateforme d'inclusion scolaire. Même programme, représentations différentes, mêmes chances pour chaque enfant.
+
+2
+00:00:19,466 --> 00:00:33,518
+Deux moteurs d'intelligence artificielle : un manuel personnalisé, et des devoirs adaptatifs. Avec, en plus, la supervision des professionnels, toujours avec l'accord des parents.
+
+3
+00:00:37,197 --> 00:00:44,165
+Commençons côté parent : la création d'un compte.
+
+4
+00:00:53,629 --> 00:01:02,142
+L'assistant demande peu d'informations : un simple pseudonyme suffit, aucun diagnostic n'est posé.
+
+5
+00:01:06,729 --> 00:01:15,367
+Le parent indique ce qui aide déjà son enfant : objets concrets, lecture audio, consignes courtes.
+
+6
+00:01:23,899 --> 00:01:34,302
+Confidentialité : le parent choisit ce que l'enseignant peut voir. Rien n'est partagé sans son accord.
+
+7
+00:01:36,760 --> 00:01:47,768
+Voici le Game Test : une aventure ludique et calme, sans note ni chronomètre, qui observe quelles présentations mettent l'enfant à l'aise.
+
+8
+00:01:56,676 --> 00:02:14,328
+Chaque mission propose une activité : compter, reconnaître des formes, écouter une consigne. L'enfant peut passer, ou faire une pause, sans jamais être pénalisé.
+
+9
+00:02:25,960 --> 00:02:37,108
+Le compte rendu pour l'adulte : des observations et des préférences, modifiables, jamais un diagnostic.
+
+10
+00:02:44,545 --> 00:02:59,788
+Le parent active l'apprentissage adaptatif pour Amine. Son profil d'accessibilité est dérivé de ce qu'il a indiqué, et reste modifiable.
+
+11
+00:03:02,885 --> 00:03:15,998
+Il peut autoriser un professionnel : pédopsychiatre ou ergothérapeute. Il choisit quoi partager, et peut retirer l'autorisation à tout moment.
+
+12
+00:03:26,173 --> 00:03:39,036
+Passons côté enseignant. Mme Gharbi retrouve sa classe et ses élèves, sans aucune information médicale.
+
+13
+00:03:43,325 --> 00:03:53,978
+Premier moteur : le manuel personnalisé. L'enseignant dépose un simple PDF, et rien d'autre.
+
+14
+00:03:55,677 --> 00:04:17,778
+Chaque étape est réelle : lecture du PDF, compréhension, découpage par structure, indexation. Un même fichier n'est jamais ré-ingéré : il est reconnu par son empreinte.
+
+15
+00:04:20,756 --> 00:04:35,893
+La matière, la langue et les mots-clés sont détectés automatiquement. Ce qui n'est pas trouvé est marqué inconnu.
+
+16
+00:04:39,899 --> 00:04:52,122
+Toutes les sections sont adaptées au profil de l'enfant : consignes courtes, audio, objets pour 7 plus 5, parts égales pour une fraction.
+
+17
+00:04:56,763 --> 00:05:11,990
+Studio de validation : le document original à gauche, la version personnalisée à droite, avec les vérifications automatiques. L'enseignant approuve avant publication.
+
+18
+00:05:21,714 --> 00:05:31,867
+Deuxième moteur : les devoirs. L'enseignant dépose le devoir et son corrigé une seule fois.
+
+19
+00:05:35,991 --> 00:05:45,104
+Le système extrait l'exercice, et l'enseignant vérifie l'association avec le corrigé.
+
+20
+00:05:49,988 --> 00:06:06,800
+Un seul dépôt, trois versions : chaque enfant reçoit une représentation différente du même exercice, avec les mêmes données et la même compétence.
+
+21
+00:06:21,255 --> 00:06:34,148
+Voici le studio de transparence : ce que fait réellement l'intelligence artificielle. Trois enfants fictifs, mais des calculs réels.
+
+22
+00:06:36,852 --> 00:06:48,805
+Adam reçoit l'exercice sept plus cinq, présenté de façon abstraite. Il répond dix : c'est faux.
+
+23
+00:06:53,649 --> 00:07:09,021
+Le système corrige, met à jour la probabilité de maîtrise par Bayesian Knowledge Tracing, puis une règle explicite décide : changer de représentation.
+
+24
+00:07:11,967 --> 00:07:27,399
+Le moteur retrouve des stratégies dans la base d'accessibilité sourcée, génère l'exercice, et le valide : exactement sept objets, puis cinq objets.
+
+25
+00:07:34,070 --> 00:07:43,533
+Même exercice, mêmes données, mais avec des objets. Adam répond douze.
+
+26
+00:07:48,460 --> 00:08:10,206
+Bonne réponse : la maîtrise remonte, et un exercice équivalent avec d'autres données vérifie qu'il ne l'a pas simplement mémorisé. La difficulté n'augmente qu'avec des preuves suffisantes.
+
+27
+00:08:20,361 --> 00:08:34,649
+Côté parent : Amira crée l'accès de Lina. La plateforme génère un identifiant, et le parent choisit un code à quatre chiffres.
+
+28
+00:08:42,709 --> 00:08:50,573
+Lina se connecte seule, avec son identifiant et son code secret. Aucun e-mail pour l'enfant.
+
+29
+00:08:55,884 --> 00:09:04,627
+Son espace est calme et lisible : ses devoirs, son manuel personnalisé, et son exercice du jour.
+
+30
+00:09:07,907 --> 00:09:30,763
+Le manuel personnalisé : sommaire, progression, texte adapté, lecture audio, objets et schémas. Taille et espacement réglables, mode concentration, et référence aux pages du manuel original.
+
+31
+00:09:44,145 --> 00:09:51,169
+Voici l'exercice. Lina répond dix, et se trompe.
+
+32
+00:09:55,965 --> 00:10:12,247
+Aucun message culpabilisant : on essaie autrement. L'exercice est présenté avec une autre représentation, adaptée à son profil, toujours avec l'audio.
+
+33
+00:10:19,233 --> 00:10:31,151
+Bravo ! La boucle continue : chaque réponse alimente l'estimation, et décide de la prochaine étape.
+
+34
+00:10:35,587 --> 00:10:48,855
+Voici l'espace du pédopsychiatre. Il ne voit que les enfants que les parents ont autorisés, et aucun diagnostic n'est produit par la plateforme.
+
+35
+00:10:52,314 --> 00:11:09,911
+Il consulte le profil d'accessibilité, la maîtrise estimée par compétence, et chaque décision adaptative avec sa règle et sa justification réelles.
+
+36
+00:11:15,417 --> 00:11:22,376
+Il garde le contrôle : approuver, signaler ou contester une décision.
+
+37
+00:11:26,876 --> 00:11:46,673
+Il peut imposer une représentation, plafonner la difficulté, mettre l'adaptation en pause, ou exiger sa validation avant chaque nouvel exercice. Ces réglages ne retirent jamais un aménagement indispensable.
+
+38
+00:12:03,455 --> 00:12:07,374
+Ses recommandations sont visibles par les parents.
+
+39
+00:12:11,750 --> 00:12:27,857
+L'ergothérapeute dispose du même espace, pour les enfants dont les parents l'ont autorisé : posture de travail, présentation, rythme et aménagements.
+
+40
+00:12:40,808 --> 00:12:49,136
+Le parent voit les recommandations reçues, le suivi, les autorisations actives, et peut les retirer à tout moment.
+
+41
+00:12:51,575 --> 00:13:10,387
+Comprendre, personnaliser, générer, observer, estimer, décider, adapter : une éducation commune, véritablement accessible et adaptative.

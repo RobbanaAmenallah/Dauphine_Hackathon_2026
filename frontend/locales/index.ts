@@ -1,4 +1,12 @@
 /* AUTO-GENERATED list of namespaces. Dictionaries live in locales/{fr,ar}/<namespace>.json. */
+import fr_studio from "./fr/studio.json";
+import ar_studio from "./ar/studio.json";
+import fr_pro from "./fr/pro.json";
+import ar_pro from "./ar/pro.json";
+import fr_adaptive from "./fr/adaptive.json";
+import ar_adaptive from "./ar/adaptive.json";
+import fr_books from "./fr/books.json";
+import ar_books from "./ar/books.json";
 import fr_a11y from "./fr/a11y.json";
 import fr_results from "./fr/results.json";
 import fr_questionnaire from "./fr/questionnaire.json";
@@ -61,9 +69,9 @@ import ar_teacher from "./ar/teacher.json";
 import ar_visual from "./ar/visual.json";
 
 export type Locale = "fr" | "ar";
-export const NAMESPACES = ["a11y", "results", "questionnaire", "adventure", "assign", "audio", "auth", "child", "childAccount", "childLogin", "childSpace", "classes", "common", "compare", "design", "errors", "homework", "landing", "library", "loop", "messages", "onboarding", "parent", "profile", "progress", "reco", "settings", "students", "teacher", "visual"] as const;
+export const NAMESPACES = ["a11y", "adaptive", "results", "questionnaire", "adventure", "assign", "audio", "auth", "books", "child", "childAccount", "childLogin", "childSpace", "classes", "common", "compare", "design", "errors", "homework", "landing", "library", "loop", "messages", "onboarding", "parent", "pro", "profile", "progress", "reco", "settings", "studio", "students", "teacher", "visual"] as const;
 
 export const dictionaries = {
-  fr: { a11y: fr_a11y, results: fr_results, questionnaire: fr_questionnaire, adventure: fr_adventure, assign: fr_assign, audio: fr_audio, auth: fr_auth, child: fr_child, childAccount: fr_childAccount, childLogin: fr_childLogin, childSpace: fr_childSpace, classes: fr_classes, common: fr_common, compare: fr_compare, design: fr_design, errors: fr_errors, homework: fr_homework, landing: fr_landing, library: fr_library, loop: fr_loop, messages: fr_messages, onboarding: fr_onboarding, parent: fr_parent, profile: fr_profile, progress: fr_progress, reco: fr_reco, settings: fr_settings, students: fr_students, teacher: fr_teacher, visual: fr_visual },
-  ar: { a11y: ar_a11y, results: ar_results, questionnaire: ar_questionnaire, adventure: ar_adventure, assign: ar_assign, audio: ar_audio, auth: ar_auth, child: ar_child, childAccount: ar_childAccount, childLogin: ar_childLogin, childSpace: ar_childSpace, classes: ar_classes, common: ar_common, compare: ar_compare, design: ar_design, errors: ar_errors, homework: ar_homework, landing: ar_landing, library: ar_library, loop: ar_loop, messages: ar_messages, onboarding: ar_onboarding, parent: ar_parent, profile: ar_profile, progress: ar_progress, reco: ar_reco, settings: ar_settings, students: ar_students, teacher: ar_teacher, visual: ar_visual },
+  fr: { a11y: fr_a11y, adaptive: fr_adaptive, results: fr_results, questionnaire: fr_questionnaire, adventure: fr_adventure, assign: fr_assign, audio: fr_audio, auth: fr_auth, books: fr_books, child: fr_child, childAccount: fr_childAccount, childLogin: fr_childLogin, childSpace: fr_childSpace, classes: fr_classes, common: fr_common, compare: fr_compare, design: fr_design, errors: fr_errors, homework: fr_homework, landing: fr_landing, library: fr_library, loop: fr_loop, messages: fr_messages, onboarding: fr_onboarding, parent: fr_parent, pro: fr_pro, profile: fr_profile, progress: fr_progress, reco: fr_reco, settings: fr_settings, studio: fr_studio, students: fr_students, teacher: fr_teacher, visual: fr_visual },
+  ar: { a11y: ar_a11y, adaptive: ar_adaptive, results: ar_results, questionnaire: ar_questionnaire, adventure: ar_adventure, assign: ar_assign, audio: ar_audio, auth: ar_auth, books: ar_books, child: ar_child, childAccount: ar_childAccount, childLogin: ar_childLogin, childSpace: ar_childSpace, classes: ar_classes, common: ar_common, compare: ar_compare, design: ar_design, errors: ar_errors, homework: ar_homework, landing: ar_landing, library: ar_library, loop: ar_loop, messages: ar_messages, onboarding: ar_onboarding, parent: ar_parent, pro: ar_pro, profile: ar_profile, progress: ar_progress, reco: ar_reco, settings: ar_settings, studio: ar_studio, students: ar_students, teacher: ar_teacher, visual: ar_visual },
 } as const;

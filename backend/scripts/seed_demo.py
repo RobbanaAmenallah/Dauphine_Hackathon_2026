@@ -25,6 +25,8 @@ DEMO_ACCOUNTS = [
     {"id": "22222222-2222-4222-8222-222222222221", "email": "parent.lina@demo.edu.tn", "password": "DemoPassword2026!", "role": "parent", "display_name": "Amira Ben Ali"},
     {"id": "22222222-2222-4222-8222-222222222222", "email": "parent.mehdi@demo.edu.tn", "password": "DemoPassword2026!", "role": "parent", "display_name": "Karim Trabelsi"},
     {"id": "22222222-2222-4222-8222-222222222223", "email": "parent.youssef@demo.edu.tn", "password": "DemoPassword2026!", "role": "parent", "display_name": "Salma Mansouri"},
+    {"id": "66666666-6666-4666-8666-666666666661", "email": "pedopsy@demo.edu.tn", "password": "DemoPassword2026!", "role": "professional", "display_name": "Dr Nadia Hamdi (pédopsychiatre — fictive)", "specialty": "pedopsychiatre"},
+    {"id": "66666666-6666-4666-8666-666666666662", "email": "ergo@demo.edu.tn", "password": "DemoPassword2026!", "role": "professional", "display_name": "Karim Jaziri (ergothérapeute — fictif)", "specialty": "ergotherapeute"},
 ]
 
 DEMO_CHILDREN = [
@@ -314,9 +316,12 @@ def populate_local_dev_db(db: InMemoryDB) -> None:
         db.table("profiles").upsert({
             "id": acc["id"], "role": acc["role"], "display_name": acc["display_name"],
             "locale": "fr", "school_name": acc.get("school_name"), "onboarding_completed": True,
+            **({"specialty": acc["specialty"]} if acc.get("specialty") else {}),
         }, on_conflict="id").execute()
     seed_domain_data(db)
     seed_initial_assessment_demo(db)
+    from app.engine.seed import seed_adaptive_demo
+    seed_adaptive_demo(db, DEMO_ACCOUNTS, DEMO_CHILDREN)
 
 
 if __name__ == "__main__":

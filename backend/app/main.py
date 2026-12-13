@@ -4,7 +4,7 @@ from __future__ import annotations
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import assessments, assignments_variants, initial_assessment, child_accounts, classrooms_invitations, feedback_collab, profiles_children
+from app.api import adaptive, professional, textbooks, assessments, assignments_variants, initial_assessment, child_accounts, classrooms_invitations, feedback_collab, profiles_children
 from app.config import get_settings
 from app.integrations.ai_client import get_ai_service
 
@@ -35,6 +35,10 @@ app.include_router(classrooms_invitations.router)
 app.include_router(assignments_variants.router)
 app.include_router(feedback_collab.router)
 app.include_router(child_accounts.router)
+app.include_router(adaptive.router)
+app.include_router(professional.router)
+app.include_router(textbooks.router)
+app.include_router(textbooks.child_router)
 
 
 from app.db import DB, InMemoryDB, get_db, is_local_dev_db
