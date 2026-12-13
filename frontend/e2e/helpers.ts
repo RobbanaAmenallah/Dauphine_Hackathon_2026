@@ -60,13 +60,31 @@ export async function api<T = unknown>(request: APIRequestContext, method: "GET"
 
 export async function shot(page: Page, name: string, fullPage = true) {
   fs.mkdirSync(SHOTS, { recursive: true });
-  await page.waitForLoadState("networkidle").catch(() => undefined);
+  // Never wait for full network idle (polling keeps requests open).
+  await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => undefined);
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: path.join(SHOTS, `${name}.png`), fullPage });
+  // Screenshots are documentation, not assertions: a file locked by a sync client (OneDrive)
+  // must not fail the test. Capture in memory, then retry the write a few times.
+  const png = await page.screenshot({ fullPage });
+  for (let i = 0; i < 4; i++) {
+    try {
+      fs.writeFileSync(path.join(SHOTS, `${name}.png`), png);
+      return;
+    } catch {
+      await page.waitForTimeout(500);
+    }
+  }
+  console.warn(`[shot] could not write ${name}.png (file locked); test continues.`);
 }
 
 /** Asserts there is no untranslated marker and no raw i18n key on screen. */
 export async function expectNoMissingKeys(page: Page) {
   const text = await page.locator("body").innerText();
   expect(text, "a translation key is missing").not.toContain("⟦");
+}
+
+/** Opens a supervised child page (game / homework) inside the parent's session. */
+export async function openChildPage(page: Page, url: string): Promise<boolean> {
+  await page.goto(url);
+  return true;
 }

@@ -1,0 +1,19 @@
+{
+  "title": "Accès de l'enfant",
+  "intro": "Créez l'accès de votre enfant : la plateforme génère son identifiant, vous choisissez un code à 4 chiffres. Aucun e-mail n'est nécessaire pour l'enfant.",
+  "pinLabel": "Code à 4 chiffres",
+  "newPinLabel": "Nouveau code à 4 chiffres",
+  "pinHelp": "Évitez 0000, 1234 ou une date de naissance. Après 5 erreurs, l'accès est bloqué 15 minutes.",
+  "pinInvalid": "Le code doit contenir exactement 4 chiffres.",
+  "create": "Créer l'accès",
+  "created": "Accès créé. Notez l'identifiant pour votre enfant.",
+  "idLabel": "Identifiant de votre enfant",
+  "where": "Page de connexion de l'enfant :",
+  "updatedOn": "Code modifié le {date}",
+  "changePin": "Changer le code",
+  "savePin": "Enregistrer le nouveau code",
+  "pinChanged": "Code changé. Votre enfant a été déconnecté de ses appareils.",
+  "delete": "Supprimer l'accès",
+  "deleteConfirm": "Supprimer l'accès de votre enfant ? Il ne pourra plus se connecter seul.",
+  "deleted": "Accès supprimé."
+}

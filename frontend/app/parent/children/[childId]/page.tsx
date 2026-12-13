@@ -22,6 +22,7 @@ import {
 } from "@/components/ui";
 import { GuideCharacter } from "@/components/math-visuals";
 import { RecommendationCard, type Recommendation } from "@/components/recommendation-card";
+import { ChildAccountCard } from "@/components/child-account-card";
 import { apiFetch } from "@/lib/api";
 import { useErrorText, useI18n } from "@/lib/i18n";
 
@@ -364,6 +365,7 @@ export default function ParentChildProfilePage() {
                 <ForeignText text={profile.medical_info.disclosed_condition} className="block text-sm text-ink-soft" />
               </Card>
             )}
+            <ChildAccountCard childId={childId} />
           </aside>
         </div>
       </div>

@@ -1,0 +1,14 @@
+{
+  "back": "Retour à l'accueil",
+  "bubble": "Content de te voir !",
+  "title": "Mon espace enfant",
+  "body": "Entre l'identifiant et le code secret que ton parent t'a donnés.",
+  "adultNote": "Pas encore d'identifiant ? Ton parent le crée depuis son espace, dans ta fiche.",
+  "idLabel": "Mon identifiant",
+  "pinLabel": "Mon code secret (4 chiffres)",
+  "pinHint": "Tape ton code avec le clavier ou les boutons.",
+  "keypad": "Clavier du code",
+  "erase": "Effacer un chiffre",
+  "submit": "Entrer",
+  "fillBoth": "Écris ton identifiant et les 4 chiffres de ton code."
+}

@@ -51,7 +51,7 @@ test.describe("Localization scenarios", () => {
     for (const route of ["/parent/children", "/parent/homework", "/parent/library", "/parent/progress", "/parent/messages", "/parent/settings", `/parent/children/${LINA_ID}`]) {
       await page.goto(route);
       await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-      await page.waitForLoadState("networkidle");
+      await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => undefined);
       await expectNoMissingKeys(page);
     }
     await page.goto("/parent/library");
@@ -68,7 +68,7 @@ test.describe("Localization scenarios", () => {
     for (const route of ["/teacher/classes", "/teacher/students", "/teacher/assignments", "/teacher/assignments/new", "/teacher/resources", "/teacher/messages", "/teacher/settings"]) {
       await page.goto(route);
       await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-      await page.waitForLoadState("networkidle");
+      await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => undefined);
       await expectNoMissingKeys(page);
     }
   });

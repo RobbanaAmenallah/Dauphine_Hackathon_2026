@@ -3,8 +3,10 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { toast } from "sonner";
-import { CheckCircle2, Edit3, Eye, FileText, Printer, RefreshCw, Send, ShieldCheck, XCircle } from "lucide-react";
+import { CheckCircle2, Edit3, Eye, FileText, Printer, RefreshCw, Send, ShieldCheck, Sparkles, XCircle } from "lucide-react";
 import { WorkspaceShell } from "@/components/workspace-shell";
+import { SceneBackground } from "@/components/scenery";
+import { Owl } from "@/components/illustrations";
 import {
   AccommodationChips,
   Badge,
@@ -188,22 +190,25 @@ export default function TeacherAssignmentComparisonPage() {
   const origDir = origLang === "ar" ? "rtl" : "ltr";
 
   const originalPane = (
-    <Card className="h-full space-y-4 bg-surface border-line-strong" aria-labelledby="orig-title">
-      <div className="flex items-center justify-between gap-2">
+    <Card className="h-full space-y-4 bg-white border-2 border-line-strong shadow-soft" aria-labelledby="orig-title">
+      <div className="flex items-center justify-between gap-2 -mx-5 -mt-5 px-5 py-3 rounded-t-[var(--radius-card)] bg-[#F4F3F7] border-b border-line">
         <h2 id="orig-title" className="flex items-center gap-2 font-extrabold">
-          <FileText className="h-5 w-5 text-ink-soft" aria-hidden="true" /> {t("compare.original")}
+          <span className="grid place-items-center w-8 h-8 rounded-xl bg-white border border-line">
+            <FileText className="h-[18px] w-[18px] text-ink-soft" aria-hidden="true" />
+          </span>
+          {t("compare.original")}
         </h2>
         <Badge tone="neutral">{t("compare.unchanged")}</Badge>
       </div>
-      <div lang={origLang} dir={origDir}>
-        <MathText as="p" text={original?.question || data.assignment.manual_text} className="text-lg font-bold leading-relaxed" />
+      <div lang={origLang} dir={origDir} className="rounded-2xl border border-dashed border-line-strong bg-[repeating-linear-gradient(180deg,#fff_0_31px,#EFEDF4_31px_32px)] px-4 py-3">
+        <MathText as="p" text={original?.question || data.assignment.manual_text} className="text-lg font-semibold leading-[32px]" />
       </div>
       {original?.learning_objective && (
         <p className="text-sm text-ink-soft">
           {t("parent.objective")} <ForeignText text={original.learning_objective} lang={origLang} />
         </p>
       )}
-      <div className="rounded-2xl bg-white border border-line p-4 text-sm space-y-1">
+      <div className="rounded-2xl bg-[#F8F7FB] border border-line p-4 text-sm space-y-1">
         <p className="font-bold">{t("compare.teacherCorrection")}</p>
         <div lang={origLang} dir={origDir}>
           <MathText text={original?.correction_explanation || data.assignment.manual_correction} />
@@ -218,10 +223,14 @@ export default function TeacherAssignmentComparisonPage() {
   );
 
   const adaptedPane = active && exercise && (
-    <Card className="h-full space-y-5 border-brand-200 ring-4 ring-brand-50" aria-labelledby="adapted-title">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="adapted-title" className="flex items-center gap-2 font-extrabold">
-          <GuideCharacter avatar={active.child?.avatar} size={30} /> {t("compare.adaptedFor", { name: active.child?.pseudonym || "" })}
+    <Card className="relative h-full space-y-5 border-[3px] border-brand-300 shadow-lift overflow-hidden" aria-labelledby="adapted-title">
+      <div className="decor pointer-events-none absolute -top-16 -end-16 w-48 h-48 rounded-full bg-bg-yellow" aria-hidden="true" />
+      <div className="relative flex flex-wrap items-center justify-between gap-2 -mx-5 -mt-5 px-5 py-3 bg-[linear-gradient(110deg,#F3EDFF,#FDEBF5)] border-b border-brand-200">
+        <h2 id="adapted-title" className="flex items-center gap-2 font-extrabold text-brand-800">
+          <span className="grid place-items-center w-10 h-10 rounded-2xl bg-white shadow-soft">
+            <GuideCharacter avatar={active.child?.avatar} size={32} />
+          </span>
+          {t("compare.adaptedFor", { name: active.child?.pseudonym || "" })}
         </h2>
         <div className="flex flex-wrap items-center gap-1.5">
           <RepresentationBadge rep={active.representation} />
@@ -232,22 +241,25 @@ export default function TeacherAssignmentComparisonPage() {
         </div>
       </div>
 
-      <div lang={contentLang} dir={contentLang === "ar" ? "rtl" : "ltr"} className="space-y-4">
+      <div lang={contentLang} dir={contentLang === "ar" ? "rtl" : "ltr"} className="relative space-y-4">
         {editing ? (
           <Textarea aria-label={t("compare.editInstruction")} value={editInstruction} onChange={(e) => setEditInstruction(e.target.value)} className="text-lg" />
         ) : (
-          <MathText as="p" text={exercise.instruction} className="text-lg font-bold leading-relaxed" />
+          <div className="flex items-start gap-3 rounded-2xl bg-bg-lavender border-2 border-brand-200 p-4">
+            <Owl size={52} mood="explaining" className="decor shrink-0" />
+            <MathText as="p" text={exercise.instruction} className="text-lg font-bold leading-relaxed" />
+          </div>
         )}
         {exercise.visual && (
-          <div className="rounded-2xl bg-surface p-4 overflow-x-auto">
+          <div className="rounded-2xl bg-bg-sky border-2 border-sky-200 p-4 overflow-x-auto">
             <MathVisual visual={exercise.visual as never} />
           </div>
         )}
         {!!exercise.steps?.length && (
           <ol className="space-y-2">
             {exercise.steps.map((s, i) => (
-              <li key={i} className="flex gap-3">
-                <span className="grid place-items-center w-7 h-7 rounded-full bg-brand-600 text-white text-sm font-bold shrink-0">{i + 1}</span>
+              <li key={i} className={cn("flex gap-3 rounded-2xl p-3 border", ["bg-bg-mint border-mint-200", "bg-bg-yellow border-sun-200", "bg-bg-peach border-peach-200", "bg-bg-pink border-candy-200"][i % 4])}>
+                <span className="grid place-items-center w-8 h-8 rounded-full bg-white text-ink text-sm font-extrabold shrink-0 border-2 border-ink/80">{i + 1}</span>
                 <MathText text={s} className="pt-0.5" />
               </li>
             ))}
@@ -255,14 +267,18 @@ export default function TeacherAssignmentComparisonPage() {
         )}
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-3 text-sm">
-        <div className="rounded-2xl bg-mint-50 border border-mint-200 p-4 space-y-1">
-          <p className="font-bold text-mint-800">{t("homework.why")}</p>
+      <div className="relative grid sm:grid-cols-2 gap-3 text-sm">
+        <div className="rounded-2xl bg-bg-mint border-2 border-mint-200 p-4 space-y-1.5">
+          <p className="font-extrabold text-mint-800 flex items-center gap-1.5">
+            <Sparkles className="h-4 w-4" aria-hidden="true" /> {t("homework.why")}
+          </p>
           <ForeignText text={exercise.adaptation_rationale} lang={contentLang} className="block" />
           <AccommodationChips items={exercise.accommodations_applied} />
         </div>
-        <div className="rounded-2xl bg-white border border-line p-4 space-y-1">
-          <p className="font-bold">{t("compare.answerKept")}</p>
+        <div className="rounded-2xl bg-white border-2 border-line p-4 space-y-1">
+          <p className="font-extrabold flex items-center gap-1.5">
+            <ShieldCheck className="h-4 w-4 text-success" aria-hidden="true" /> {t("compare.answerKept")}
+          </p>
           <p>
             <bdi dir="ltr" className="text-xl font-extrabold">{exercise.expected_answer}</bdi>
           </p>
@@ -323,7 +339,7 @@ export default function TeacherAssignmentComparisonPage() {
               </>
             )}
           </div>
-          <div className="flex flex-wrap items-end gap-3 rounded-2xl bg-surface p-4">
+          <div className="flex flex-wrap items-end gap-3 rounded-2xl bg-bg-lavender border border-brand-200 p-4">
             <div className="min-w-[180px] flex-1">
               <Select label={t("compare.otherRepresentation")} value={regenRep} onChange={(e) => setRegenRep(e.target.value)}>
                 {REPS.map((r) => (
@@ -351,8 +367,9 @@ export default function TeacherAssignmentComparisonPage() {
   return (
     <WorkspaceShell role="teacher">
       <div className="space-y-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-1.5">
+        <div className="relative isolate overflow-hidden flex flex-wrap items-center justify-between gap-4 rounded-[2rem] border border-white p-6 shadow-soft">
+          <SceneBackground variant="lavender" hills={false} />
+          <div className="relative space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <StatusBadge status={data.assignment.status} />
               {!isPublished && <Badge tone="purple">{t("onboarding.stepOf", { step: 5, total: 5 })} · {t("assign.step.publish")}</Badge>}
@@ -362,7 +379,7 @@ export default function TeacherAssignmentComparisonPage() {
             </h1>
             <p className="text-ink-soft">{t("compare.intro")}</p>
           </div>
-          <Card className="p-4 flex items-center gap-4">
+          <Card className="relative p-4 flex items-center gap-4 border-white">
             <div>
               <p className="text-sm font-bold">{t("compare.approvedCount", { count: approvedCount, total: variants.length })}</p>
               <p className="text-xs text-ink-soft">{t("compare.publishHint")}</p>
@@ -374,8 +391,8 @@ export default function TeacherAssignmentComparisonPage() {
         </div>
 
         {/* One chip per student version */}
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label={t("compare.versionsAria")}>
-          {variants.map((v) => (
+        <div className="flex flex-wrap gap-2.5" role="tablist" aria-label={t("compare.versionsAria")}>
+          {variants.map((v, vi) => (
             <button
               key={v.id}
               type="button"
@@ -383,13 +400,17 @@ export default function TeacherAssignmentComparisonPage() {
               aria-selected={v.id === active?.id}
               onClick={() => setActiveId(v.id)}
               className={cn(
-                "flex items-center gap-2 rounded-2xl border-2 px-3 py-2 text-sm font-semibold cursor-pointer transition-colors",
-                v.id === active?.id ? "border-brand-500 bg-brand-50" : "border-line bg-white hover:border-brand-200",
+                "flex items-center gap-2 rounded-2xl border-[3px] px-3 py-2 text-sm font-bold cursor-pointer transition-all",
+                v.id === active?.id
+                  ? "border-brand-600 bg-brand-600 text-white shadow-lift"
+                  : cn("border-white shadow-soft hover:-translate-y-0.5", ["bg-bg-peach", "bg-bg-mint", "bg-bg-sky", "bg-bg-yellow", "bg-bg-pink"][vi % 5]),
               )}
             >
-              <GuideCharacter avatar={v.child?.avatar} size={26} />
+              <span className="grid place-items-center w-8 h-8 rounded-xl bg-white">
+                <GuideCharacter avatar={v.child?.avatar} size={26} />
+              </span>
               {v.child?.pseudonym}
-              <span className="text-ink-soft font-normal">· {labels.rep(v.representation)}</span>
+              <span className={cn("font-semibold", v.id === active?.id ? "text-white/85" : "text-ink-soft")}>· {labels.rep(v.representation)}</span>
               {["approved", "published"].includes(v.status) && <CheckCircle2 className="h-4 w-4 text-success" aria-label={t("common.status.approved")} />}
             </button>
           ))}

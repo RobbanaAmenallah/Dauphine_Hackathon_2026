@@ -216,6 +216,8 @@ class InMemoryDB:
         "exercise_attempts": ["idempotency_key"],
         "assessment_responses": ["idempotency_key"],
         "teacher_invitations": ["token_hash"],
+        "child_logins": ["login_id", "child_id"],
+        "child_sessions": ["token_hash"],
     }
     text_pk = {"educational_concepts", "assessment_items"}
     defaults = {

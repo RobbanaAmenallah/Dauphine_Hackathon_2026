@@ -7,10 +7,27 @@
  */
 import React from "react";
 
-export type OwlMood = "welcome" | "explaining" | "thinking" | "encouraging" | "celebrating" | "resting";
+export type OwlMood =
+  | "welcome"
+  | "happy"
+  | "curious"
+  | "thinking"
+  | "explaining"
+  | "encouraging"
+  | "celebrating"
+  | "resting"
+  | "listening"
+  | "helping";
 
 const INK = "#243047";
+const WING = "#80D4B2";
+const WING_DARK = "#3FAE84";
+const SCARF = "#FFD66B";
 
+/**
+ * "Plume", the platform's recurring guide: a small violet owl with mint wings and a sunshine scarf.
+ * Ten expressive states, always kind; it never judges or diagnoses.
+ */
 export function Owl({
   mood = "welcome",
   size = 120,
@@ -25,8 +42,9 @@ export function Owl({
   color?: string;
 }) {
   const closed = mood === "resting";
-  const happy = mood === "celebrating" || mood === "encouraging";
-  const lookUp = mood === "thinking";
+  const happy = mood === "celebrating" || mood === "encouraging" || mood === "happy";
+  const lookUp = mood === "thinking" || mood === "curious";
+  const wingsUp = mood === "celebrating" || mood === "happy";
   return (
     <svg
       width={size}
@@ -39,11 +57,11 @@ export function Owl({
     >
       {/* soft halo */}
       <circle cx="70" cy="74" r="60" fill="#EEE7FF" />
-      {mood === "celebrating" && (
+      {(mood === "celebrating" || mood === "happy") && (
         <g>
           <rect x="18" y="30" width="7" height="12" rx="2" fill="#FFD66B" transform="rotate(-25 21 36)" />
           <rect x="112" y="26" width="7" height="12" rx="2" fill="#80D4B2" transform="rotate(20 115 32)" />
-          <circle cx="28" cy="70" r="4" fill="#FFB59D" />
+          <circle cx="28" cy="70" r="4" fill="#F5A9D0" />
           <circle cx="116" cy="64" r="4" fill="#7EC8F5" />
           <path d="M106 44 l3 6 6 1 -4.5 4 1 6 -5.5 -3 -5.5 3 1 -6 -4.5 -4 6 -1z" fill="#FFD66B" />
           <path d="M24 46 l2 4 4 .6 -3 2.8 .7 4 -3.7 -2 -3.7 2 .7 -4 -3 -2.8 4 -.6z" fill="#FFB59D" />
@@ -56,6 +74,12 @@ export function Owl({
           <circle cx="100" cy="52" r="4" fill="#FFFFFF" stroke={INK} strokeWidth="1.6" />
         </g>
       )}
+      {mood === "curious" && (
+        <g>
+          <circle cx="114" cy="32" r="12" fill="#FFF5D6" stroke={INK} strokeWidth="2" />
+          <path d="M114 25 v8 M114 38 v1" stroke="#C98A00" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      )}
       {mood === "resting" && (
         <g fill="#6941C6" fontFamily="sans-serif" fontWeight="800">
           <text x="104" y="40" fontSize="14">z</text>
@@ -63,30 +87,33 @@ export function Owl({
         </g>
       )}
       {/* feet */}
-      <path d="M56 122 q-4 6 -10 6 M56 122 q0 7 -2 9 M56 122 q4 6 8 7" stroke="#F0855F" strokeWidth="4" strokeLinecap="round" fill="none" />
-      <path d="M84 122 q4 6 10 6 M84 122 q0 7 2 9 M84 122 q-4 6 -8 7" stroke="#F0855F" strokeWidth="4" strokeLinecap="round" fill="none" />
+      <path d="M56 122 q-4 6 -10 6 M56 122 q0 7 -2 9 M56 122 q4 6 8 7" stroke="#FF9860" strokeWidth="4" strokeLinecap="round" fill="none" />
+      <path d="M84 122 q4 6 10 6 M84 122 q0 7 2 9 M84 122 q-4 6 -8 7" stroke="#FF9860" strokeWidth="4" strokeLinecap="round" fill="none" />
       {/* body */}
       <path d="M70 26 C40 26 30 52 30 80 C30 108 46 126 70 126 C94 126 110 108 110 80 C110 52 100 26 70 26 Z" fill={color} stroke={INK} strokeWidth="3" />
       {/* ear tufts */}
       <path d="M42 40 L36 18 L56 32 Z" fill={color} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
       <path d="M98 40 L104 18 L84 32 Z" fill={color} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
       {/* belly with feather marks */}
-      <path d="M70 70 C52 70 46 88 46 100 C46 114 56 122 70 122 C84 122 94 114 94 100 C94 88 88 70 70 70 Z" fill="#FFF4D1" />
-      <path d="M60 92 q4 4 8 0 M72 92 q4 4 8 0 M64 104 q4 4 8 0" stroke="#C98A00" strokeWidth="2" fill="none" strokeLinecap="round" />
-      {/* wings */}
+      <path d="M70 76 C52 76 46 92 46 102 C46 116 56 122 70 122 C84 122 94 116 94 102 C94 92 88 76 70 76 Z" fill="#FFF4D1" />
+      <path d="M60 98 q4 4 8 0 M72 98 q4 4 8 0 M64 109 q4 4 8 0" stroke="#C98A00" strokeWidth="2" fill="none" strokeLinecap="round" />
+      {/* wings (mint) */}
       {mood === "welcome" ? (
-        <path d="M108 70 C122 58 128 44 126 36 C118 42 110 50 104 62 Z" fill={color} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
-      ) : mood === "celebrating" ? (
+        <path d="M108 70 C122 58 128 44 126 36 C118 42 110 50 104 62 Z" fill={WING} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+      ) : wingsUp ? (
         <>
-          <path d="M108 72 C124 60 130 44 128 34 C118 44 110 54 104 64 Z" fill={color} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
-          <path d="M32 72 C16 60 10 44 12 34 C22 44 30 54 36 64 Z" fill={color} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M108 72 C124 60 130 44 128 34 C118 44 110 54 104 64 Z" fill={WING} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M32 72 C16 60 10 44 12 34 C22 44 30 54 36 64 Z" fill={WING} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
         </>
+      ) : mood === "helping" ? (
+        <path d="M106 78 C122 80 128 70 130 62 C120 64 112 68 102 72 Z" fill={WING} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
       ) : (
-        <path d="M106 76 C116 86 114 104 104 112 C102 98 100 88 100 78 Z" fill={color} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+        <path d="M106 76 C116 86 114 104 104 112 C102 98 100 88 100 78 Z" fill={WING} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
       )}
-      {mood !== "celebrating" && (
-        <path d="M34 76 C24 86 26 104 36 112 C38 98 40 88 40 78 Z" fill={color} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+      {!wingsUp && (
+        <path d="M34 76 C24 86 26 104 36 112 C38 98 40 88 40 78 Z" fill={WING} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
       )}
+      {!wingsUp && <path d="M31 92 q3 6 6 8" stroke={WING_DARK} strokeWidth="2" fill="none" strokeLinecap="round" />}
       {/* eyes */}
       <circle cx="55" cy="56" r="15" fill="#FFFFFF" stroke={INK} strokeWidth="3" />
       <circle cx="85" cy="56" r="15" fill="#FFFFFF" stroke={INK} strokeWidth="3" />
@@ -102,24 +129,27 @@ export function Owl({
         </>
       ) : (
         <>
-          <circle cx={lookUp ? 58 : 56} cy={lookUp ? 51 : 57} r="6.5" fill={INK} />
-          <circle cx={lookUp ? 88 : 86} cy={lookUp ? 51 : 57} r="6.5" fill={INK} />
-          <circle cx={lookUp ? 60 : 58} cy={lookUp ? 49 : 55} r="2" fill="#FFFFFF" />
-          <circle cx={lookUp ? 90 : 88} cy={lookUp ? 49 : 55} r="2" fill="#FFFFFF" />
+          <circle cx={lookUp ? 58 : 56} cy={lookUp ? 51 : 57} r={mood === "curious" ? 7.5 : 6.5} fill={INK} />
+          <circle cx={lookUp ? 88 : 86} cy={lookUp ? 51 : 57} r={mood === "curious" ? 7.5 : 6.5} fill={INK} />
+          <circle cx={lookUp ? 60 : 58} cy={lookUp ? 49 : 55} r="2.2" fill="#FFFFFF" />
+          <circle cx={lookUp ? 90 : 88} cy={lookUp ? 49 : 55} r="2.2" fill="#FFFFFF" />
         </>
       )}
       {/* cheeks */}
-      <ellipse cx="44" cy="72" rx="5" ry="3" fill="#FFB59D" opacity="0.8" />
-      <ellipse cx="96" cy="72" rx="5" ry="3" fill="#FFB59D" opacity="0.8" />
+      <ellipse cx="44" cy="72" rx="5" ry="3" fill="#F5A9D0" opacity="0.9" />
+      <ellipse cx="96" cy="72" rx="5" ry="3" fill="#F5A9D0" opacity="0.9" />
       {/* beak */}
-      {mood === "celebrating" || mood === "explaining" ? (
-        <path d="M63 68 L77 68 L70 80 Z" fill="#FFD66B" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+      {mood === "celebrating" || mood === "explaining" || mood === "happy" ? (
+        <path d="M63 66 L77 66 L70 78 Z" fill="#FF9860" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
       ) : (
-        <path d="M64 67 L76 67 L70 77 Z" fill="#FFD66B" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+        <path d="M64 66 L76 66 L70 75 Z" fill="#FF9860" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
       )}
+      {/* sunshine scarf: the signature accessory */}
+      <path d="M44 80 q26 12 52 0 l-2 8 q-24 10 -48 0 z" fill={SCARF} stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M84 86 l6 16 l-8 -2 z" fill={SCARF} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
       {/* accessories */}
       {mood === "explaining" && (
-        <g transform="translate(96 84) rotate(-12)">
+        <g transform="translate(96 86) rotate(-12)">
           <rect x="0" y="0" width="30" height="22" rx="3" fill="#FFFFFF" stroke={INK} strokeWidth="2.5" />
           <line x1="15" y1="2" x2="15" y2="20" stroke={INK} strokeWidth="2" />
           <line x1="4" y1="7" x2="12" y2="7" stroke="#6941C6" strokeWidth="2" />
@@ -128,25 +158,42 @@ export function Owl({
         </g>
       )}
       {mood === "encouraging" && (
-        <path d="M112 88 c-4 -6 -12 -3 -10 3 c1 4 10 10 10 10 s9 -6 10 -10 c2 -6 -6 -9 -10 -3z" fill="#FFB59D" stroke={INK} strokeWidth="2" />
+        <path d="M112 90 c-4 -6 -12 -3 -10 3 c1 4 10 10 10 10 s9 -6 10 -10 c2 -6 -6 -9 -10 -3z" fill="#F5A9D0" stroke={INK} strokeWidth="2" />
       )}
-      {/* tiny graduation leaf on head for identity */}
+      {mood === "listening" && (
+        <g>
+          <path d="M38 48 C38 18 102 18 102 48" stroke={INK} strokeWidth="4" fill="none" strokeLinecap="round" />
+          <rect x="30" y="44" width="12" height="20" rx="5" fill="#FFB59D" stroke={INK} strokeWidth="2.5" />
+          <rect x="98" y="44" width="12" height="20" rx="5" fill="#FFB59D" stroke={INK} strokeWidth="2.5" />
+        </g>
+      )}
+      {mood === "helping" && (
+        <g transform="translate(118 50) rotate(35)">
+          <rect x="-4" y="0" width="8" height="34" rx="2" fill="#FFD66B" stroke={INK} strokeWidth="2" />
+          <path d="M-4 34 L0 42 L4 34 Z" fill="#FFB59D" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+          <rect x="-4" y="-4" width="8" height="6" rx="1.5" fill="#F5A9D0" stroke={INK} strokeWidth="1.8" />
+        </g>
+      )}
+      {/* tiny leaf on head */}
       <path d="M70 26 q6 -10 14 -10 q-4 8 -14 10z" fill="#80D4B2" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
     </svg>
   );
 }
+
+/** Alias used across the product: the mascot is one character in every screen. */
+export const Mascot = Owl;
 
 /* ------------------------------------------------------------------ Islands */
 
 export type IslandKind = "story" | "shapes" | "numbers" | "sounds" | "discovery" | "creativity";
 
 export const ISLAND_COLORS: Record<IslandKind, { top: string; accent: string; soft: string }> = {
-  story: { top: "#FFB59D", accent: "#B04A26", soft: "#FFF0E8" },
-  shapes: { top: "#7EC8F5", accent: "#1B6494", soft: "#EAF5FF" },
+  story: { top: "#FFD66B", accent: "#8F6200", soft: "#FFF5D6" },
+  shapes: { top: "#B9AAED", accent: "#49338C", soft: "#F3EDFF" },
   numbers: { top: "#80D4B2", accent: "#16794D", soft: "#E5F7EF" },
-  sounds: { top: "#C3ACF7", accent: "#49338C", soft: "#EEE7FF" },
-  discovery: { top: "#FFD66B", accent: "#8F6200", soft: "#FFF4D1" },
-  creativity: { top: "#F0855F", accent: "#8A3A1E", soft: "#FFF0E8" },
+  sounds: { top: "#FFB59D", accent: "#B04A26", soft: "#FFF0E8" },
+  discovery: { top: "#F5A9D0", accent: "#7C2C57", soft: "#FDEBF5" },
+  creativity: { top: "#FF9860", accent: "#8A3C12", soft: "#FFEADC" },
 };
 
 export function Island({ kind, size = 120, done, locked, className }: { kind: IslandKind; size?: number; done?: boolean; locked?: boolean; className?: string }) {
@@ -234,9 +281,14 @@ export type IllustrationName =
   | "celebrate"
   | "search"
   | "connect"
-  | "error";
+  | "error"
+  | "notebook"
+  | "waiting"
+  | "bookshelf"
+  | "envelope"
+  | "done";
 
-function Star({ x, y, s = 1, fill = "#FFD66B" }: { x: number; y: number; s?: number; fill?: string }) {
+export function Star({ x, y, s = 1, fill = "#FFD66B" }: { x: number; y: number; s?: number; fill?: string }) {
   return (
     <path
       transform={`translate(${x} ${y}) scale(${s})`}
@@ -249,7 +301,7 @@ function Star({ x, y, s = 1, fill = "#FFD66B" }: { x: number; y: number; s?: num
   );
 }
 
-function Kid({ x, y, skin, hair, shirt, scale = 1, hijab }: { x: number; y: number; skin: string; hair: string; shirt: string; scale?: number; hijab?: boolean }) {
+export function Kid({ x, y, skin, hair, shirt, scale = 1, hijab }: { x: number; y: number; skin: string; hair: string; shirt: string; scale?: number; hijab?: boolean }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
       <path d="M-18 62 q0 -26 18 -26 q18 0 18 26z" fill={shirt} stroke={INK} strokeWidth="2.2" />
@@ -391,6 +443,76 @@ export function Illustration({ name, className, title }: { name: IllustrationNam
           <path d="M100 38 l46 80 h-92z" fill="#FFFFFF" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
           <path d="M100 66 v26" stroke="#B04A26" strokeWidth="7" strokeLinecap="round" />
           <circle cx="100" cy="104" r="4.5" fill="#B04A26" />
+        </svg>
+      );
+    case "notebook":
+      return (
+        <svg viewBox="0 0 200 160" {...common}>
+          <ellipse cx="100" cy="140" rx="78" ry="10" fill="#E5F7EF" />
+          <circle cx="100" cy="80" r="64" fill="#FFF5D6" />
+          <g transform="translate(96 66) rotate(-6)">
+            <rect x="0" y="0" width="74" height="58" rx="6" fill="#FFFFFF" stroke={INK} strokeWidth="2.5" />
+            <line x1="37" y1="2" x2="37" y2="56" stroke={INK} strokeWidth="2" />
+            <path d="M8 14 h22 M8 24 h18 M44 14 h22 M44 24 h16" stroke="#B9AAED" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 6" />
+          </g>
+          <g transform="translate(10 30)">
+            <Owl mood="curious" size={104} />
+          </g>
+          <Star x={172} y={30} />
+          <Star x={30} y={24} s={0.7} fill="#F5A9D0" />
+        </svg>
+      );
+    case "waiting":
+      return (
+        <svg viewBox="0 0 200 160" {...common}>
+          <circle cx="100" cy="84" r="64" fill="#F3EDFF" />
+          <path d="M60 64 C80 30 120 30 140 64" stroke="#6941C6" strokeWidth="3" fill="none" strokeDasharray="3 8" strokeLinecap="round" />
+          <rect x="82" y="30" width="36" height="22" rx="8" fill="#FFFFFF" stroke={INK} strokeWidth="2.2" />
+          <text x="100" y="46" textAnchor="middle" fontSize="12" fontWeight="800" fill="#6941C6" fontFamily="sans-serif">···</text>
+          <Kid x={56} y={70} skin="#E2B48C" hair="#5B3A29" shirt="#80D4B2" scale={1.05} hijab />
+          <Kid x={146} y={70} skin="#C68B5E" hair="#2E2020" shirt="#7EC8F5" scale={1.05} />
+          <Star x={100} y={120} s={1.2} />
+        </svg>
+      );
+    case "bookshelf":
+      return (
+        <svg viewBox="0 0 200 160" {...common}>
+          <circle cx="100" cy="82" r="64" fill="#EAF5FF" />
+          <rect x="30" y="98" width="140" height="8" rx="3" fill="#C98A00" stroke={INK} strokeWidth="2" />
+          <rect x="30" y="56" width="140" height="8" rx="3" fill="#C98A00" stroke={INK} strokeWidth="2" />
+          <rect x="40" y="70" width="14" height="28" rx="2" fill="#B9AAED" stroke={INK} strokeWidth="2" />
+          <rect x="56" y="74" width="12" height="24" rx="2" fill="#FFD66B" stroke={INK} strokeWidth="2" />
+          <rect x="128" y="28" width="12" height="28" rx="2" fill="#80D4B2" stroke={INK} strokeWidth="2" />
+          <rect x="142" y="32" width="14" height="24" rx="2" fill="#F5A9D0" stroke={INK} strokeWidth="2" transform="rotate(10 149 44)" />
+          <g transform="translate(78 54)">
+            <Owl mood="curious" size={72} />
+          </g>
+          <Star x={46} y={34} />
+        </svg>
+      );
+    case "envelope":
+      return (
+        <svg viewBox="0 0 200 160" {...common}>
+          <circle cx="100" cy="82" r="64" fill="#FDEBF5" />
+          <rect x="46" y="50" width="108" height="72" rx="10" fill="#FFFFFF" stroke={INK} strokeWidth="2.5" />
+          <path d="M48 54 L100 92 L152 54" stroke={INK} strokeWidth="2.5" fill="#F3EDFF" strokeLinejoin="round" />
+          <path d="M100 30 c-5 -8 -16 -4 -13 4 c1 5 13 13 13 13 s12 -8 13 -13 c3 -8 -8 -12 -13 -4z" fill="#F5A9D0" stroke={INK} strokeWidth="2" />
+          <Star x={162} y={44} s={0.9} />
+          <Star x={38} y={110} s={0.7} fill="#80D4B2" />
+        </svg>
+      );
+    case "done":
+      return (
+        <svg viewBox="0 0 200 160" {...common}>
+          <circle cx="100" cy="82" r="64" fill="#E5F7EF" />
+          <g transform="translate(112 74) rotate(6)">
+            <rect x="0" y="0" width="58" height="50" rx="6" fill="#FFFFFF" stroke={INK} strokeWidth="2.5" />
+            <path d="M14 26 l10 10 20 -22" stroke="#16794D" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+          <g transform="translate(14 26)">
+            <Owl mood="celebrating" size={108} />
+          </g>
+          <Star x={176} y={40} s={1.3} />
         </svg>
       );
     case "empty":

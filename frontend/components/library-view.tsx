@@ -7,7 +7,10 @@ import { ArrowRight, BookOpen, Search, Sparkles } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { useErrorText, useI18n } from "@/lib/i18n";
 import { MathVisual } from "./math-visuals";
-import { Badge, Button, Card, EmptyState, ErrorState, ForeignText, PageHeader, Segmented, Select, Skeleton, cn, useLabels } from "./ui";
+import { Owl } from "./illustrations";
+import { SceneBackground } from "./scenery";
+import { BookCover, subjectTheme } from "./subjects";
+import { Badge, Button, Card, EmptyState, ErrorState, ForeignText, Segmented, Select, Skeleton, cn, useLabels } from "./ui";
 
 interface Resource {
   id: string;
@@ -107,9 +110,27 @@ export function LibraryView({ role }: { role: "parent" | "teacher" }) {
 
   return (
     <div className="space-y-8">
-      <PageHeader title={t("common.nav.library")} description={t("library.intro")} illustration="books" />
+      {/* Illustrated bookshelf banner */}
+      <section className="relative isolate overflow-hidden rounded-[2rem] border border-white shadow-[var(--shadow-soft)]">
+        <SceneBackground variant="library" hills={false} />
+        <div className="relative grid md:grid-cols-[1fr_auto] gap-6 items-end p-6 sm:p-8">
+          <div className="space-y-2 pb-2">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-sky-800">{t("design.libraryEyebrow")}</p>
+            <h1 className="text-[1.75rem] sm:text-4xl font-extrabold text-ink">{t("common.nav.library")}</h1>
+            <p className="text-base sm:text-lg text-ink-soft max-w-xl">{t("library.intro")}</p>
+          </div>
+          <div className="decor hidden md:flex items-end gap-1.5" aria-hidden="true">
+            <Owl size={96} mood="curious" className="me-2 motion-safe:animate-float-slow" />
+            <BookCover subject="Mathématiques" className="w-16 h-28 -rotate-3" />
+            <BookCover subject="Arabe" className="w-14 h-32" />
+            <BookCover subject="Français" className="w-16 h-24 rotate-2" />
+            <BookCover subject="Sciences" className="w-14 h-28 rotate-6" />
+          </div>
+        </div>
+        <div className="relative h-4 bg-[linear-gradient(180deg,#E0A23A,#C98A00)] border-t-2 border-ink/70" aria-hidden="true" />
+      </section>
 
-      <Card className="space-y-4">
+      <Card tone="sky" className="space-y-4">
         <div className="grid gap-4 md:grid-cols-[1fr_auto] items-end">
           <label className="relative block">
             <span className="sr-only">{t("common.search")}</span>
@@ -119,7 +140,7 @@ export function LibraryView({ role }: { role: "parent" | "teacher" }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("library.searchPlaceholder")}
-              className="w-full rounded-xl border border-line-strong bg-white ps-11 pe-4 py-3 text-[0.95rem] focus:border-brand-500 focus:ring-4 focus:ring-brand-100 outline-none"
+              className="w-full rounded-2xl border-2 border-white bg-white ps-11 pe-4 py-3 text-[0.95rem] shadow-soft focus:border-brand-500 focus:ring-4 focus:ring-brand-100 outline-none"
             />
           </label>
           <Segmented
@@ -142,7 +163,7 @@ export function LibraryView({ role }: { role: "parent" | "teacher" }) {
               aria-pressed={chapter === ch}
               className={cn(
                 "px-4 py-2 rounded-full text-sm font-semibold border cursor-pointer transition-colors",
-                chapter === ch ? "bg-brand-600 text-white border-brand-600" : "bg-white border-line-strong text-ink-soft hover:border-brand-300",
+                chapter === ch ? "bg-brand-600 text-white border-brand-600 shadow-soft" : "bg-white border-white text-ink hover:border-brand-300",
               )}
             >
               {ch === "all" ? t("library.allChapters") : chapterLabel(ch)}
@@ -150,7 +171,7 @@ export function LibraryView({ role }: { role: "parent" | "teacher" }) {
           ))}
         </div>
         {role === "parent" && children.length > 0 && (
-          <div className="grid sm:grid-cols-2 gap-4 pt-3 border-t border-line">
+          <div className="grid sm:grid-cols-2 gap-4 pt-3 border-t border-sky-200">
             <Select label={t("library.adaptFor")} value={childId} onChange={(e) => setChildId(e.target.value)}>
               {children.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -180,17 +201,21 @@ export function LibraryView({ role }: { role: "parent" | "teacher" }) {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filtered.map((r) => (
             <Card key={r.id} className="flex flex-col gap-4 p-0 overflow-hidden" interactive>
-              <div className="bg-surface px-5 pt-5 pb-3 min-h-[120px] grid place-items-center overflow-hidden" aria-hidden="true">
-                {r.content?.visual ? (
-                  <div className="scale-[0.8] origin-center pointer-events-none">
-                    <MathVisual visual={r.content.visual as never} />
-                  </div>
-                ) : (
-                  <BookOpen className="h-10 w-10 text-brand-300" />
-                )}
+              <div className="relative flex gap-4 px-5 pt-5 pb-4 overflow-hidden" style={{ background: subjectTheme(r.subject).cover[0] + "33" }}>
+                <BookCover subject={r.subject} className="w-20 h-28 shrink-0 -rotate-2" />
+                <div className="flex-1 h-28 grid place-items-center overflow-hidden rounded-2xl bg-white/80" aria-hidden="true">
+                  {r.content?.visual ? (
+                    <div className="scale-[0.62] origin-center pointer-events-none">
+                      <MathVisual visual={r.content.visual as never} />
+                    </div>
+                  ) : (
+                    <BookOpen className="h-10 w-10 text-brand-300" />
+                  )}
+                </div>
               </div>
               <div className="px-5 flex-1 space-y-2">
                 <div className="flex flex-wrap items-center gap-1.5">
+                  {r.subject && <Badge tone="sky">{labels.subject(r.subject)}</Badge>}
                   <Badge tone="sage">{chapterLabel(r.chapter)}</Badge>
                   <Badge tone="neutral">{t(`common.langName.${r.language}`)}</Badge>
                   {r.concept_id && <Badge tone="purple">{labels.concept(r.concept_id)}</Badge>}
@@ -222,7 +247,7 @@ export function LibraryView({ role }: { role: "parent" | "teacher" }) {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {edges.slice(0, 15).map((e, i) => (
-              <Card key={i} className="p-4 space-y-1.5">
+              <Card key={i} tone={(["lavender", "mint", "peach", "sky", "yellow", "pink"] as const)[i % 6]} className="p-4 space-y-1.5">
                 <p className="flex flex-wrap items-center gap-2 text-sm font-bold">
                   <span className="text-brand-700">{labels.concept(e.source_concept_id)}</span>
                   <ArrowRight className="h-4 w-4 text-ink-faint rtl-flip" aria-label={t("library.prerequisiteOf")} />

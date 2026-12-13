@@ -21,6 +21,7 @@ import {
 import { useI18n } from "@/lib/i18n";
 import { DEFAULT_DISPLAY, useDisplayPrefs } from "@/lib/a11y";
 import { Illustration, type IllustrationName } from "./illustrations";
+import { Hills, OrganicBlob } from "./scenery";
 
 export function cn(...inputs: (string | undefined | false | null)[]) {
   return twMerge(clsx(inputs));
@@ -78,22 +79,39 @@ export const Button = React.forwardRef<
 
 /* ================================================================== Surfaces */
 
+export type SurfaceTone = "white" | "lavender" | "mint" | "sky" | "peach" | "yellow" | "pink" | "pistachio";
+
+export const SURFACE_TONES: Record<SurfaceTone, string> = {
+  white: "bg-white border-line",
+  lavender: "bg-bg-lavender border-brand-200/80",
+  mint: "bg-bg-mint border-mint-200",
+  sky: "bg-bg-sky border-sky-200",
+  peach: "bg-bg-peach border-peach-200",
+  yellow: "bg-bg-yellow border-sun-200",
+  pink: "bg-bg-pink border-candy-200",
+  pistachio: "bg-pistachio-100 border-pistachio-300/70",
+};
+
 export function Card({
   className,
   children,
   as: Tag = "div",
   interactive,
+  tone = "white",
   ...rest
 }: {
   className?: string;
   children: React.ReactNode;
   as?: "div" | "section" | "article" | "aside";
   interactive?: boolean;
+  /** Pastel surface identity: varies dashboard sections instead of repeating identical white cards. */
+  tone?: SurfaceTone;
 } & React.HTMLAttributes<HTMLElement>) {
   return (
     <Tag
       className={cn(
-        "bg-white border border-line rounded-[var(--radius-card)] p-5 shadow-[var(--shadow-soft)]",
+        "border rounded-[var(--radius-card)] p-5 shadow-[var(--shadow-soft)]",
+        SURFACE_TONES[tone],
         interactive && "transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] hover:border-brand-200",
         className
       )}
@@ -124,46 +142,82 @@ export function Badge({ children, tone = "neutral", className }: { children: Rea
   );
 }
 
+const HEADER_TONES: Record<string, { wash: string; blob: string; hills: [string, string, string] }> = {
+  lavender: { wash: "linear-gradient(115deg,#F3EDFF 0%,#EEE7FF 55%,#FDEBF5 100%)", blob: "#DCCFFF", hills: ["#B9AAED", "#C9B8F5", "#DCCFFF"] },
+  yellow: { wash: "linear-gradient(115deg,#FFF5D6 0%,#FFF0E8 100%)", blob: "#FFE9A8", hills: ["#FFD66B", "#FFE29A", "#FFEFC2"] },
+  sky: { wash: "linear-gradient(115deg,#EAF5FF 0%,#F3EDFF 100%)", blob: "#CBE7FB", hills: ["#7EC8F5", "#A9D9F8", "#CBE7FB"] },
+  peach: { wash: "linear-gradient(115deg,#FFF0E8 0%,#FDEBF5 100%)", blob: "#FFD9C8", hills: ["#FFB59D", "#FFC9B4", "#FFDCCD"] },
+  mint: { wash: "linear-gradient(115deg,#E5F7EF 0%,#F1F9E8 100%)", blob: "#C3ECD9", hills: ["#80D4B2", "#A6E1C8", "#C3ECD9"] },
+  pink: { wash: "linear-gradient(115deg,#FDEBF5 0%,#F3EDFF 100%)", blob: "#FAD3E8", hills: ["#F5A9D0", "#F8C2DE", "#FAD3E8"] },
+};
+
+const ILLUSTRATION_TONE: Partial<Record<IllustrationName, keyof typeof HEADER_TONES>> = {
+  books: "yellow",
+  bookshelf: "yellow",
+  classroom: "sky",
+  teacher: "sky",
+  print: "sky",
+  search: "sky",
+  family: "peach",
+  connect: "pink",
+  messages: "pink",
+  envelope: "pink",
+  progress: "mint",
+  done: "mint",
+  upload: "lavender",
+};
+
+/** Page header as a small illustrated banner: each section of the product gets its own colour environment. */
 export function PageHeader({
   eyebrow,
   title,
   description,
   actions,
   illustration,
+  tone,
 }: {
   eyebrow?: React.ReactNode;
   title: React.ReactNode;
   description?: React.ReactNode;
   actions?: React.ReactNode;
   illustration?: IllustrationName;
+  tone?: keyof typeof HEADER_TONES;
 }) {
+  const p = HEADER_TONES[tone || (illustration && ILLUSTRATION_TONE[illustration]) || "lavender"];
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4">
-      <div className="flex items-center gap-4 min-w-0">
-        {illustration && (
-          <div className="decor hidden sm:block shrink-0">
-            <Illustration name={illustration} className="w-20 h-20" />
-          </div>
-        )}
-        <div className="min-w-0 space-y-1">
-          {eyebrow && <div className="text-xs font-bold uppercase tracking-wider text-brand-600">{eyebrow}</div>}
-          <h1 className="text-2xl sm:text-[1.75rem] font-extrabold tracking-tight text-ink leading-tight">{title}</h1>
-          {description && <p className="text-sm sm:text-base text-ink-soft max-w-2xl">{description}</p>}
-        </div>
+    <div className="relative overflow-hidden rounded-[1.75rem] border border-white/80 shadow-[var(--shadow-soft)]" style={{ background: p.wash }}>
+      <div className="decor pointer-events-none absolute inset-0" aria-hidden="true">
+        <OrganicBlob color={p.blob} shape={1} className="-top-[70%] -end-[6%] w-[40%] h-[220%] opacity-80" />
+        <div className="absolute inset-0 bg-doodles opacity-50" />
+        <Hills colors={p.hills} className="h-7 opacity-60" />
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}
+      <div className="relative flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6 sm:pe-7">
+        <div className="flex items-center gap-4 min-w-0">
+          {illustration && (
+            <div className="decor hidden sm:grid place-items-center shrink-0 w-24 h-24 rounded-[1.6rem] bg-white/70 shadow-soft">
+              <Illustration name={illustration} className="w-[5.25rem] h-[5.25rem]" />
+            </div>
+          )}
+          <div className="min-w-0 space-y-1">
+            {eyebrow && <div className="text-xs font-extrabold uppercase tracking-wider text-brand-700">{eyebrow}</div>}
+            <h1 className="text-2xl sm:text-[1.85rem] font-extrabold tracking-tight text-ink leading-tight">{title}</h1>
+            {description && <p className="text-sm sm:text-base text-ink-soft max-w-2xl">{description}</p>}
+          </div>
+        </div>
+        {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}
+      </div>
     </div>
   );
 }
 
 export function SectionTitle({ children, action, icon }: { children: React.ReactNode; action?: React.ReactNode; icon?: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-3">
-      <h2 className="text-base sm:text-lg font-bold text-ink flex items-center gap-2">
-        {icon}
+    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+      <h2 className="max-w-full text-base sm:text-lg font-extrabold text-ink flex items-center gap-2.5">
+        {icon && <span className="grid place-items-center w-8 h-8 rounded-xl bg-white/80 shadow-soft shrink-0 [&>svg]:h-[18px] [&>svg]:w-[18px]">{icon}</span>}
         {children}
       </h2>
-      {action}
+      {action && <div className="shrink-0">{action}</div>}
     </div>
   );
 }
@@ -177,32 +231,27 @@ export function StatCard({
 }: {
   label: string;
   value: React.ReactNode;
-  tone?: "purple" | "mint" | "sky" | "peach" | "sun";
+  tone?: "purple" | "mint" | "sky" | "peach" | "sun" | "pink";
   icon?: React.ReactNode;
   hint?: string;
 }) {
   const tones = {
-    purple: "from-brand-50 to-white text-brand-800",
-    mint: "from-mint-50 to-white text-mint-800",
-    sky: "from-sky-50 to-white text-sky-800",
-    peach: "from-peach-50 to-white text-peach-800",
-    sun: "from-sun-50 to-white text-sun-800",
-  };
-  const chip = {
-    purple: "bg-brand-100 text-brand-700",
-    mint: "bg-mint-100 text-mint-700",
-    sky: "bg-sky-100 text-sky-700",
-    peach: "bg-peach-100 text-peach-700",
-    sun: "bg-sun-100 text-sun-700",
-  };
+    purple: { box: "bg-bg-lavender border-brand-200 text-brand-800", chip: "bg-brand-600 text-white", ring: "#DCCFFF" },
+    mint: { box: "bg-bg-mint border-mint-200 text-mint-800", chip: "bg-mint-600 text-white", ring: "#C3ECD9" },
+    sky: { box: "bg-bg-sky border-sky-200 text-sky-800", chip: "bg-sky-600 text-white", ring: "#CBE7FB" },
+    peach: { box: "bg-bg-peach border-peach-200 text-peach-800", chip: "bg-peach-600 text-white", ring: "#FFD9C8" },
+    sun: { box: "bg-bg-yellow border-sun-200 text-sun-800", chip: "bg-sun-500 text-ink", ring: "#FFE9A8" },
+    pink: { box: "bg-bg-pink border-candy-200 text-candy-800", chip: "bg-candy-500 text-white", ring: "#FAD3E8" },
+  }[tone];
   return (
-    <div className={cn("rounded-[var(--radius-card)] border border-line bg-gradient-to-br p-4 sm:p-5 shadow-[var(--shadow-soft)]", tones[tone])}>
-      <div className="flex items-start justify-between gap-3">
-        <p className="text-xs sm:text-sm font-semibold text-ink-soft">{label}</p>
-        {icon && <span className={cn("w-9 h-9 rounded-xl flex items-center justify-center shrink-0", chip[tone])}>{icon}</span>}
+    <div className={cn("relative overflow-hidden rounded-[var(--radius-card)] border p-4 sm:p-5 shadow-[var(--shadow-soft)]", tones.box)}>
+      <span className="decor pointer-events-none absolute -bottom-8 -end-8 w-24 h-24 rounded-full" style={{ background: tones.ring }} aria-hidden="true" />
+      <div className="relative flex items-start justify-between gap-3">
+        <p className="text-xs sm:text-sm font-bold text-ink-soft">{label}</p>
+        {icon && <span className={cn("w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-soft", tones.chip)}>{icon}</span>}
       </div>
-      <p className="text-3xl font-extrabold mt-1 tabular-nums">{value}</p>
-      {hint && <p className="text-xs text-ink-soft mt-1">{hint}</p>}
+      <p className="relative text-3xl font-extrabold mt-1 tabular-nums">{value}</p>
+      {hint && <p className="relative text-xs text-ink-soft mt-1">{hint}</p>}
     </div>
   );
 }
@@ -577,7 +626,7 @@ export function EmptyState({
   title,
   description,
   action,
-  illustration = "empty",
+  illustration = "notebook",
   className,
 }: {
   title: string;
@@ -587,13 +636,16 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn("rounded-[var(--radius-card)] border-2 border-dashed border-line-strong bg-white/70 p-8 sm:p-10 text-center", className)}>
-      <div className="flex justify-center mb-3">
-        <Illustration name={illustration} className="w-32 h-32" />
+    <div className={cn("relative overflow-hidden rounded-[1.75rem] border-2 border-dashed border-brand-200 bg-bg-lavender/70 p-8 sm:p-10 text-center", className)}>
+      <div className="decor pointer-events-none absolute inset-0 bg-doodles opacity-60" aria-hidden="true" />
+      <div className="relative flex justify-center mb-3">
+        <span className="grid place-items-center w-40 h-40 rounded-full bg-white/80 shadow-soft">
+          <Illustration name={illustration} className="w-36 h-36" />
+        </span>
       </div>
-      <h3 className="text-lg font-bold text-ink">{title}</h3>
-      <p className="text-sm text-ink-soft max-w-md mx-auto mt-1.5">{description}</p>
-      {action && <div className="pt-5 flex justify-center flex-wrap gap-2">{action}</div>}
+      <h3 className="relative text-lg font-extrabold text-ink">{title}</h3>
+      <p className="relative text-sm text-ink-soft max-w-md mx-auto mt-1.5">{description}</p>
+      {action && <div className="relative pt-5 flex justify-center flex-wrap gap-2">{action}</div>}
     </div>
   );
 }

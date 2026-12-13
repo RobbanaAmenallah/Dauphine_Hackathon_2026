@@ -6,8 +6,9 @@ import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAx
 import { ArrowRight, ClipboardCheck, FilePlus2, FileText, GraduationCap, Layers, Users } from "lucide-react";
 import { WorkspaceShell } from "@/components/workspace-shell";
 import { Badge, Button, Card, EmptyState, ErrorState, ForeignText, PageSkeleton, SectionTitle, StatCard, StatusBadge, useLabels } from "@/components/ui";
-import { Owl } from "@/components/illustrations";
 import { AdaptiveLoop } from "@/components/adaptive-loop";
+import { WelcomeBanner } from "@/components/scenery";
+import { SubjectIcon, subjectTheme } from "@/components/subjects";
 import { apiFetch } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
@@ -81,38 +82,45 @@ export default function TeacherOverviewPage() {
         <ErrorState onRetry={load} />
       ) : (
         <div className="space-y-8">
-          <section className="relative overflow-hidden rounded-[2rem] bg-brand-800 text-white p-6 sm:p-8 flex flex-wrap items-center gap-6">
-            <div className="absolute inset-0 bg-hero opacity-20 decor" aria-hidden="true" />
-            <Owl size={92} mood="explaining" className="relative decor" />
-            <div className="relative flex-1 min-w-[240px] space-y-1.5">
-              <h1 className="text-2xl sm:text-3xl font-extrabold">{t("teacher.greeting", { name: firstName })}</h1>
-              <p className="text-white/80">{t("teacher.greetingSub")}</p>
-            </div>
-            <Link href="/teacher/assignments/new" className="relative">
-              <Button size="lg" variant="sun">
-                <FilePlus2 className="h-5 w-5" aria-hidden="true" /> {t("teacher.newHomework")}
-              </Button>
-            </Link>
-          </section>
+          <WelcomeBanner
+            tone="violet"
+            eyebrow={t("design.teacherEyebrow")}
+            title={t("teacher.greeting", { name: firstName })}
+            subtitle={t("teacher.greetingSub")}
+            mood="explaining"
+            message={t("design.teacherBubble")}
+            actions={
+              <>
+                <Link href="/teacher/assignments/new">
+                  <Button size="lg" variant="sun">
+                    <FilePlus2 className="h-5 w-5" aria-hidden="true" /> {t("teacher.newHomework")}
+                  </Button>
+                </Link>
+                <Link href="/teacher/classes">
+                  <Button size="lg" className="bg-white text-brand-800 hover:bg-bg-lavender">
+                    <GraduationCap className="h-5 w-5" aria-hidden="true" /> {t("common.nav.classes")}
+                  </Button>
+                </Link>
+              </>
+            }
+          />
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <StatCard label={t("teacher.statStudents")} value={analytics?.students_count ?? 0} tone="sky" icon={<Users className="h-5 w-5" />} />
             <StatCard label={t("teacher.statHomework")} value={analytics?.assignments_count ?? 0} tone="purple" icon={<FileText className="h-5 w-5" />} />
             <StatCard label={t("teacher.statPublished")} value={analytics?.adaptations_published ?? 0} tone="mint" icon={<Layers className="h-5 w-5" />} />
-            <StatCard label={t("teacher.statPending")} value={analytics?.pending_reviews ?? 0} tone="peach" icon={<ClipboardCheck className="h-5 w-5" />} />
+            <StatCard label={t("teacher.statPending")} value={analytics?.pending_reviews ?? 0} tone="sun" icon={<ClipboardCheck className="h-5 w-5" />} />
           </div>
 
           <div className="grid lg:grid-cols-12 gap-6">
             <div className="lg:col-span-7 space-y-6">
               {toReview.length > 0 && (
-                <Card className="border-peach-200 bg-peach-50 space-y-3">
-                  <h2 className="font-extrabold flex items-center gap-2">
-                    <ClipboardCheck className="h-5 w-5 text-peach-700" aria-hidden="true" /> {t("teacher.toReviewTitle")}
-                  </h2>
+                <Card tone="yellow" className="space-y-3">
+                  <SectionTitle icon={<ClipboardCheck className="text-sun-700" />}>{t("teacher.toReviewTitle")}</SectionTitle>
                   <ul className="space-y-2">
                     {toReview.slice(0, 3).map((a) => (
                       <li key={a.id}>
-                        <Link href={`/teacher/assignments/${a.id}`} className="flex items-center justify-between gap-3 rounded-xl bg-white border border-peach-200 px-4 py-3 hover:border-peach-500">
+                        <Link href={`/teacher/assignments/${a.id}`} className="flex items-center justify-between gap-3 rounded-2xl bg-white border border-sun-200 px-4 py-3 hover:border-sun-500 shadow-soft">
                           <ForeignText text={a.title} className="font-bold" />
                           <span className="text-sm font-semibold text-brand-700 inline-flex items-center gap-1">
                             {t("teacher.review")} <ArrowRight className="h-4 w-4 rtl-flip" aria-hidden="true" />
@@ -126,7 +134,7 @@ export default function TeacherOverviewPage() {
 
               <Card className="space-y-4">
                 <SectionTitle
-                  icon={<FileText className="h-5 w-5" />}
+                  icon={<FileText className="text-brand-700" />}
                   action={
                     <Link href="/teacher/assignments" className="text-sm font-bold text-brand-700 hover:underline">
                       {t("common.seeAll")}
@@ -150,12 +158,15 @@ export default function TeacherOverviewPage() {
                   <ul className="divide-y divide-line">
                     {assignments.slice(0, 5).map((a) => (
                       <li key={a.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex items-center gap-3">
+                          <SubjectIcon subject={a.subject} size="sm" />
+                          <div className="min-w-0">
                           <ForeignText text={a.title} className="block font-bold" />
                           <p className="text-sm text-ink-soft">
                             {labels.subject(a.subject)} · {t("teacher.versionsCount", { count: a.variants?.length || 0 })}
                             {a.due_date ? ` · ${t("common.dueOn", { date: formatDate(a.due_date) })}` : ""}
                           </p>
+                          </div>
                         </div>
                         <div className="flex items-center gap-2">
                           <StatusBadge status={a.status} />
@@ -194,9 +205,9 @@ export default function TeacherOverviewPage() {
             </div>
 
             <aside className="lg:col-span-5 space-y-6">
-              <Card className="space-y-3">
+              <Card tone="sky" className="space-y-3">
                 <SectionTitle
-                  icon={<GraduationCap className="h-5 w-5" />}
+                  icon={<GraduationCap className="text-sky-700" />}
                   action={
                     <Link href="/teacher/classes" className="text-sm font-bold text-brand-700 hover:underline">
                       {t("teacher.manage")}
@@ -209,8 +220,10 @@ export default function TeacherOverviewPage() {
                   <p className="text-sm text-ink-soft">{t("teacher.noClasses")}</p>
                 ) : (
                   rooms.map((r) => (
-                    <div key={r.id} className="p-4 rounded-2xl bg-surface flex items-center justify-between gap-3">
-                      <div className="min-w-0">
+                    <div key={r.id} className="relative overflow-hidden p-4 rounded-2xl bg-white shadow-soft flex items-center justify-between gap-3">
+                      <span className="absolute inset-x-0 top-0 h-1.5" style={{ background: `linear-gradient(90deg, ${subjectTheme(r.subject).cover[0]}, ${subjectTheme(r.subject).cover[1]})` }} aria-hidden="true" />
+                      <SubjectIcon subject={r.subject} />
+                      <div className="min-w-0 flex-1">
                         <ForeignText text={r.name} className="block font-bold" />
                         <p className="text-sm text-ink-soft">
                           {labels.grade(r.grade)} · {labels.subject(r.subject)}
@@ -223,7 +236,7 @@ export default function TeacherOverviewPage() {
                   ))
                 )}
               </Card>
-              <Card className="space-y-3">
+              <Card tone="mint" className="space-y-3">
                 <h2 className="font-extrabold">{t("teacher.loopTitle")}</h2>
                 <p className="text-sm text-ink-soft">{t("teacher.loopIntro")}</p>
                 <AdaptiveLoop compact />

@@ -1,0 +1,12 @@
+{
+  "title": "Mon espace",
+  "hello": "Bonjour {name} !",
+  "linkedBody": "Tes devoirs adaptés t'attendent ici.",
+  "homeworkTitle": "Mes devoirs",
+  "noHomeworkTitle": "Pas de devoir pour le moment",
+  "noHomeworkBody": "Quand ton enseignant publiera un devoir pour toi, il apparaîtra ici.",
+  "untitled": "Devoir",
+  "open": "Ouvrir",
+  "logout": "Me déconnecter",
+  "myHome": "Mon espace"
+}

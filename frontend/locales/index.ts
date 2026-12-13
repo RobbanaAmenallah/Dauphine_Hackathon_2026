@@ -4,9 +4,13 @@ import fr_assign from "./fr/assign.json";
 import fr_audio from "./fr/audio.json";
 import fr_auth from "./fr/auth.json";
 import fr_child from "./fr/child.json";
+import fr_childAccount from "./fr/childAccount.json";
+import fr_childLogin from "./fr/childLogin.json";
+import fr_childSpace from "./fr/childSpace.json";
 import fr_classes from "./fr/classes.json";
 import fr_common from "./fr/common.json";
 import fr_compare from "./fr/compare.json";
+import fr_design from "./fr/design.json";
 import fr_errors from "./fr/errors.json";
 import fr_homework from "./fr/homework.json";
 import fr_landing from "./fr/landing.json";
@@ -27,9 +31,13 @@ import ar_assign from "./ar/assign.json";
 import ar_audio from "./ar/audio.json";
 import ar_auth from "./ar/auth.json";
 import ar_child from "./ar/child.json";
+import ar_childAccount from "./ar/childAccount.json";
+import ar_childLogin from "./ar/childLogin.json";
+import ar_childSpace from "./ar/childSpace.json";
 import ar_classes from "./ar/classes.json";
 import ar_common from "./ar/common.json";
 import ar_compare from "./ar/compare.json";
+import ar_design from "./ar/design.json";
 import ar_errors from "./ar/errors.json";
 import ar_homework from "./ar/homework.json";
 import ar_landing from "./ar/landing.json";
@@ -47,9 +55,9 @@ import ar_teacher from "./ar/teacher.json";
 import ar_visual from "./ar/visual.json";
 
 export type Locale = "fr" | "ar";
-export const NAMESPACES = ["a11y", "assign", "audio", "auth", "child", "classes", "common", "compare", "errors", "homework", "landing", "library", "loop", "messages", "onboarding", "parent", "profile", "progress", "reco", "settings", "students", "teacher", "visual"] as const;
+export const NAMESPACES = ["a11y", "assign", "audio", "auth", "child", "childAccount", "childLogin", "childSpace", "classes", "common", "compare", "design", "errors", "homework", "landing", "library", "loop", "messages", "onboarding", "parent", "profile", "progress", "reco", "settings", "students", "teacher", "visual"] as const;
 
 export const dictionaries = {
-  fr: { a11y: fr_a11y, assign: fr_assign, audio: fr_audio, auth: fr_auth, child: fr_child, classes: fr_classes, common: fr_common, compare: fr_compare, errors: fr_errors, homework: fr_homework, landing: fr_landing, library: fr_library, loop: fr_loop, messages: fr_messages, onboarding: fr_onboarding, parent: fr_parent, profile: fr_profile, progress: fr_progress, reco: fr_reco, settings: fr_settings, students: fr_students, teacher: fr_teacher, visual: fr_visual },
-  ar: { a11y: ar_a11y, assign: ar_assign, audio: ar_audio, auth: ar_auth, child: ar_child, classes: ar_classes, common: ar_common, compare: ar_compare, errors: ar_errors, homework: ar_homework, landing: ar_landing, library: ar_library, loop: ar_loop, messages: ar_messages, onboarding: ar_onboarding, parent: ar_parent, profile: ar_profile, progress: ar_progress, reco: ar_reco, settings: ar_settings, students: ar_students, teacher: ar_teacher, visual: ar_visual },
+  fr: { a11y: fr_a11y, assign: fr_assign, audio: fr_audio, auth: fr_auth, child: fr_child, childAccount: fr_childAccount, childLogin: fr_childLogin, childSpace: fr_childSpace, classes: fr_classes, common: fr_common, compare: fr_compare, design: fr_design, errors: fr_errors, homework: fr_homework, landing: fr_landing, library: fr_library, loop: fr_loop, messages: fr_messages, onboarding: fr_onboarding, parent: fr_parent, profile: fr_profile, progress: fr_progress, reco: fr_reco, settings: fr_settings, students: fr_students, teacher: fr_teacher, visual: fr_visual },
+  ar: { a11y: ar_a11y, assign: ar_assign, audio: ar_audio, auth: ar_auth, child: ar_child, childAccount: ar_childAccount, childLogin: ar_childLogin, childSpace: ar_childSpace, classes: ar_classes, common: ar_common, compare: ar_compare, design: ar_design, errors: ar_errors, homework: ar_homework, landing: ar_landing, library: ar_library, loop: ar_loop, messages: ar_messages, onboarding: ar_onboarding, parent: ar_parent, profile: ar_profile, progress: ar_progress, reco: ar_reco, settings: ar_settings, students: ar_students, teacher: ar_teacher, visual: ar_visual },
 } as const;

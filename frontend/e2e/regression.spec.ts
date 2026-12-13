@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { L, LINA_ID, PARENT_LINA, TEACHER, api, expectNoMissingKeys, loginAs, shot } from "./helpers";
+import { L, LINA_ID, PARENT_LINA, TEACHER, api, expectNoMissingKeys, loginAs, openChildPage, shot } from "./helpers";
 
 /**
  * Full workflow regression, run once in French and once in Arabic:
@@ -65,7 +65,7 @@ for (const loc of ["fr", "ar"] as const) {
       await expectNoMissingKeys(page);
       await shot(page, `05b-onboarding-${loc}`);
 
-      await page.goto(`/child/assessment/${LINA_ID}`);
+      await openChildPage(page, `/child/assessment/${LINA_ID}`);
       await expect(page.getByRole("heading", { name: L(loc, "child.welcome") })).toBeVisible();
       await shot(page, `09-game-welcome-${loc}`);
       await page.getByRole("button", { name: L(loc, "child.start") }).click();
@@ -104,7 +104,7 @@ for (const loc of ["fr", "ar"] as const) {
       await shot(page, `14-game-completion-${loc}`);
       await page.getByRole("button", { name: L(loc, "child.iAmAdult") }).click();
       await page.getByRole("button", { name: L(loc, "child.seeSummary") }).click();
-      await expect(page.getByRole("heading", { name: L(loc, "child.summaryTitle").replace("{name}", "Lina") })).toBeVisible();
+      await expect(page.getByRole("heading", { name: L(loc, "child.summaryTitle").replace("{name}", loc === "ar" ? "\u2068Lina\u2069" : "Lina") })).toBeVisible();
       await expectNoMissingKeys(page);
       const body = await page.locator("body").innerText();
       expect(body).not.toMatch(/diagnosti(c|que)\s*:|TDAH|dyslexie\s+confirm/i);
@@ -115,7 +115,7 @@ for (const loc of ["fr", "ar"] as const) {
     test(`supervised homework → parent confirmation → next activity (${loc})`, async ({ page }) => {
       expect(linaVariant).toBeTruthy();
       await loginAs(page, PARENT_LINA, loc);
-      await page.goto(`/child/homework/${linaVariant}`);
+      await openChildPage(page, `/child/homework/${linaVariant}`);
       await expect(page.getByLabel(L(loc, "child.yourAnswer"))).toBeVisible();
       await expect(page.locator(`[lang="${loc}"]`).first()).toBeVisible();
       await shot(page, `18-child-homework-${loc}`);

@@ -11,7 +11,7 @@
     {
       "name": "frontend-qa",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "-p", "3100", "-H", "127.0.0.1"],
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "-p", "3100"],
       "env": { "NEXT_PUBLIC_API_URL": "http://127.0.0.1:8001" },
       "port": 3100
     }

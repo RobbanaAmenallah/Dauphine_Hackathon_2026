@@ -20,6 +20,11 @@ function RegisterForm() {
   const router = useRouter();
 
   const [role, setRole] = useState<"parent" | "teacher">(params.get("role") === "teacher" ? "teacher" : "parent");
+  // Keep the role in the URL so the illustrated panel switches to the matching parent/teacher world.
+  const chooseRole = (r: "parent" | "teacher") => {
+    setRole(r);
+    router.replace(`/auth/register?role=${r}`, { scroll: false });
+  };
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -57,12 +62,12 @@ function RegisterForm() {
         <fieldset className="space-y-2">
           <legend className="text-sm font-semibold text-ink mb-2">{t("auth.iAm")}</legend>
           <div className="grid grid-cols-2 gap-3">
-            <ChoiceCard selected={role === "parent"} onClick={() => setRole("parent")} tone="mint">
+            <ChoiceCard selected={role === "parent"} onClick={() => chooseRole("parent")} tone="mint">
               <Users className="h-6 w-6 text-mint-700 mb-1" aria-hidden="true" />
               <span className="block font-bold">{t("auth.roleParent")}</span>
               <span className="block text-xs text-ink-soft">{t("auth.roleParentHint")}</span>
             </ChoiceCard>
-            <ChoiceCard selected={role === "teacher"} onClick={() => setRole("teacher")} tone="sky">
+            <ChoiceCard selected={role === "teacher"} onClick={() => chooseRole("teacher")} tone="sky">
               <GraduationCap className="h-6 w-6 text-sky-700 mb-1" aria-hidden="true" />
               <span className="block font-bold">{t("auth.roleTeacher")}</span>
               <span className="block text-xs text-ink-soft">{t("auth.roleTeacherHint")}</span>
@@ -98,7 +103,7 @@ function RegisterForm() {
 export default function RegisterPage() {
   const { t } = useI18n();
   return (
-    <AuthLayout title={t("auth.registerTitle")} subtitle={t("auth.registerSubtitle")}>
+    <AuthLayout variant="register" title={t("auth.registerTitle")} subtitle={t("auth.registerSubtitle")}>
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
         <RegisterForm />
       </Suspense>

@@ -58,7 +58,7 @@ export default function ParentHomeworkListPage() {
   return (
     <WorkspaceShell role="parent">
       <div className="space-y-8">
-        <PageHeader title={t("common.nav.homework")} description={t("homework.listIntro")} illustration="print" />
+        <PageHeader title={t("common.nav.homework")} description={t("homework.listIntro")} illustration="print" tone="sky" />
         <Segmented
           label={t("common.filter")}
           value={filter}

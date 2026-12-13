@@ -52,6 +52,40 @@
   --color-sun-700: #8f6200;
   --color-sun-800: #6b4a00;
 
+  /* Warm playful accents */
+  --color-candy-50: #fef6fa;
+  --color-candy-100: #fdebf5;
+  --color-candy-200: #fad3e8;
+  --color-candy-300: #f5a9d0;
+  --color-candy-500: #e070a8;
+  --color-candy-700: #a23a72;
+  --color-candy-800: #7c2c57;
+
+  --color-tangerine-100: #ffeadc;
+  --color-tangerine-300: #ffb98f;
+  --color-tangerine-400: #ff9860;
+  --color-tangerine-600: #d9652a;
+  --color-tangerine-800: #8a3c12;
+
+  --color-pistachio-100: #f1f9e8;
+  --color-pistachio-300: #bde49d;
+  --color-pistachio-600: #5f9a32;
+  --color-pistachio-800: #3d6620;
+
+  --color-lilac: #b9aaed;
+  --color-teal-100: #dff5f1;
+  --color-teal-600: #1f8f82;
+  --color-teal-800: #136157;
+
+  /* Soft environment backgrounds */
+  --color-bg-cream: #fffdf7;
+  --color-bg-lavender: #f3edff;
+  --color-bg-mint: #e5f7ef;
+  --color-bg-sky: #eaf5ff;
+  --color-bg-peach: #fff0e8;
+  --color-bg-yellow: #fff5d6;
+  --color-bg-pink: #fdebf5;
+
   --color-cream: #fffdf7;
   --color-cream-200: #fbf6ea;
   --color-surface: #ffffff;
@@ -78,6 +112,11 @@
   --animate-pop: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
   --animate-rise: rise 0.5s ease-out both;
   --animate-wiggle: wiggle 2.8s ease-in-out infinite;
+  --animate-drift: drift 38s linear infinite;
+  --animate-drift-slow: drift 60s linear infinite;
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+  --animate-bob: bob 4.5s ease-in-out infinite;
+  --animate-draw: draw 1.6s ease-out both;
 
   @keyframes float {
     0%, 100% { transform: translateY(0); }
@@ -90,6 +129,23 @@
   @keyframes rise {
     0% { transform: translateY(12px); opacity: 0; }
     100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes drift {
+    0% { transform: translateX(-6%); }
+    50% { transform: translateX(6%); }
+    100% { transform: translateX(-6%); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.82); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(-2deg); }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 600; }
+    to { stroke-dashoffset: 0; }
   }
   @keyframes wiggle {
     0%, 100% { transform: rotate(0deg); }
@@ -179,6 +235,16 @@ html[dir="rtl"] .rtl-flip {
     #fffdf7;
 }
 
+/* Hand-drawn educational doodles (stars, plus signs, dots, small numbers). Lightweight inline SVG tile. */
+.bg-doodles {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%236941C6' stroke-opacity='0.13' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 18l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z'/%3E%3Cpath d='M118 30h12M124 24v12'/%3E%3Ccircle cx='70' cy='70' r='5'/%3E%3Cpath d='M128 112q8-10 16 0'/%3E%3Cpath d='M30 120l10 14H20z'/%3E%3Crect x='92' y='76' width='12' height='12' rx='2' transform='rotate(15 98 82)'/%3E%3C/g%3E%3Ctext x='60' y='140' font-family='sans-serif' font-weight='800' font-size='16' fill='%2380D4B2' fill-opacity='0.35'%3E3%3C/text%3E%3Ctext x='132' y='74' font-family='sans-serif' font-weight='800' font-size='15' fill='%23FFB59D' fill-opacity='0.45'%3E+%3C/text%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+.bg-doodles-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23FFFFFF' fill-opacity='0.16'%3E%3Cpath d='M20 14l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z'/%3E%3Ccircle cx='80' cy='40' r='3'/%3E%3Ccircle cx='40' cy='92' r='2.5'/%3E%3Cpath d='M92 88l2 4 4 .6-3 2.8.7 4-3.7-2-3.7 2 .7-4-3-2.8 4-.6z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
 /* ------------------------------------------------------------- Skeleton */
 .skeleton {
   background: linear-gradient(90deg, #f1edf7 0%, #faf7ff 50%, #f1edf7 100%);
@@ -201,8 +267,12 @@ html[dir="rtl"] .rtl-flip {
   --color-cream: #ffffff;
 }
 .a11y-high-contrast .bg-hero,
-.a11y-high-contrast .bg-adventure {
-  background: #ffffff;
+.a11y-high-contrast .bg-adventure,
+.a11y-high-contrast .scene-layer {
+  background: #ffffff !important;
+}
+.a11y-high-contrast .scene-layer > * {
+  display: none !important;
 }
 
 .a11y-spacing body,
@@ -216,8 +286,19 @@ html[dir="ltr"] .a11y-spacing.a11y-scope {
 }
 
 .a11y-calm .decor,
-.a11y-calm.a11y-scope .decor {
+.a11y-calm.a11y-scope .decor,
+.calm-mode .decor {
   display: none !important;
+}
+/* Calm mode keeps a soft wash but removes patterns and movement. */
+.a11y-calm .bg-doodles,
+.calm-mode .bg-doodles {
+  background-image: none !important;
+}
+.calm-mode *,
+.calm-mode *::before,
+.calm-mode *::after {
+  animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -237,5 +318,8 @@ html[dir="ltr"] .a11y-spacing.a11y-scope {
 }
 
 @media print {
-  .no-print { display: none !important; }
+  .no-print,
+  .scene-layer,
+  .decor { display: none !important; }
+  body { background: #ffffff !important; }
 }

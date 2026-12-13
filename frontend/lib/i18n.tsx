@@ -10,6 +10,7 @@
  *   rendered as `⟦key⟧` so it is visible; `npm run i18n:check` fails on missing keys.
  */
 
+import { useRouter } from "next/navigation";
 import React, { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { lookup, translate, type Locale } from "./i18n-core";
 
@@ -50,10 +51,13 @@ const Ctx = createContext<I18nCtx | null>(null);
 
 export function I18nProvider({ children, initialLocale }: { children: React.ReactNode; initialLocale: Locale }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
+  const router = useRouter();
 
   const setLocale = useCallback((l: Locale) => {
     persistLocale(l);
     setLocaleState(l);
+    // Server-rendered parts (e.g. server components) read the cookie: re-render them.
+    router.refresh();
     // Keep the authenticated preference in sync (best effort, never blocks the switch).
     try {
       const token = localStorage.getItem("edu_access_token");
@@ -68,7 +72,7 @@ export function I18nProvider({ children, initialLocale }: { children: React.Reac
     } catch {
       /* ignore */
     }
-  }, []);
+  }, [router]);
 
   const value = useMemo<I18nCtx>(() => {
     const intlLocale = locale === "ar" ? "ar-TN-u-nu-latn" : "fr-FR";

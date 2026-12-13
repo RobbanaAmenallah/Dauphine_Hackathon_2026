@@ -24,11 +24,17 @@ const pluralRules: Record<Locale, Intl.PluralRules> = {
   ar: new Intl.PluralRules("ar"),
 };
 
-function interpolate(template: string, params?: Params) {
+/**
+ * In Arabic, a Latin value (a first name, a title) inside a right-to-left sentence would otherwise
+ * drag neighbouring punctuation to the wrong side. First-strong isolates keep it self-contained.
+ */
+function interpolate(template: string, params?: Params, locale?: Locale) {
   if (!params) return template;
   return template.replace(/\{(\w+)\}/g, (_, k) => {
     const v = params[k];
-    return v === undefined || v === null ? "" : String(v);
+    if (v === undefined || v === null) return "";
+    const text = String(v);
+    return locale === "ar" && typeof v === "string" && /[A-Za-z\u00C0-\u024F]/.test(text) ? `\u2068${text}\u2069` : text;
   });
 }
 
@@ -46,6 +52,6 @@ export function translate(locale: Locale, key: string, params?: Params): string 
     }
     return `⟦${key}⟧`;
   }
-  return interpolate(template, params);
+  return interpolate(template, params, locale);
 }
 

@@ -1,4 +1,7 @@
 {
+  "child_login_invalid": "Identifiant ou code incorrect. Réessaie doucement.",
+  "child_login_locked": "Trop d'essais. Attends 15 minutes ou demande à ton parent.",
+  "child_pin_invalid": "Le code doit contenir exactement 4 chiffres.",
   "generic": "Une erreur est survenue. Réessayez dans un instant.",
   "offline": "Connexion impossible au serveur. Vérifiez votre connexion internet.",
   "session_expired": "Votre session a expiré. Reconnectez-vous.",

@@ -1,12 +1,17 @@
 """Application settings. All secrets come from environment variables (server-only)."""
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=(".env", "../.env", ".env.local", "../.env.local"), extra="ignore")
+    _backend_dir = Path(__file__).resolve().parents[1]
+    model_config = SettingsConfigDict(
+        env_file=(".env", "../.env", ".env.local", "../.env.local", str(_backend_dir / ".env"), str(_backend_dir / ".env.local")),
+        extra="ignore",
+    )
 
     app_name: str = "Plateforme d'inclusion éducative"
     environment: Literal["development", "test", "production"] = "development"
@@ -23,6 +28,7 @@ class Settings(BaseSettings):
     ai_service_api_key: str = ""
     ai_service_timeout_s: float = 60.0
     ai_contract_version: str = "v1"
+
 
     frontend_origin: str = "http://localhost:3000"
     invitation_ttl_hours: int = 168

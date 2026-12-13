@@ -29,6 +29,7 @@ import { AdaptiveLoop } from "@/components/adaptive-loop";
 import { RecommendationCard, type Recommendation } from "@/components/recommendation-card";
 import { apiFetch, apiUpload, downloadPdf } from "@/lib/api";
 import { useErrorText, useI18n } from "@/lib/i18n";
+import { SceneBackground } from "@/components/scenery";
 
 const ASSISTANCE_IDS = ["independent", "repeated_instruction", "hint", "substantial_help", "not_completed"] as const;
 
@@ -182,8 +183,9 @@ function ParentHomeworkDetailInner() {
   return (
     <WorkspaceShell role="parent">
       <div className="space-y-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-2 min-w-0">
+        <div className="relative isolate overflow-hidden flex flex-wrap items-center justify-between gap-4 rounded-[2rem] border border-white p-6 sm:p-7 shadow-soft">
+          <SceneBackground variant="sky" hills={false} />
+          <div className="relative space-y-2 min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               <Badge tone="purple">{variant.child?.pseudonym}</Badge>
               <RepresentationBadge rep={variant.representation} />
@@ -199,7 +201,7 @@ function ParentHomeworkDetailInner() {
               </p>
             )}
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="relative flex flex-wrap gap-2">
             <Link href={`/child/homework/${variant.id}`}>
               <Button>
                 <Play className="h-4 w-4 rtl-flip" aria-hidden="true" /> {t("parent.startWithChild")}
@@ -217,28 +219,28 @@ function ParentHomeworkDetailInner() {
           </div>
         </div>
 
-        <Card className="p-4">
+        <Card tone="lavender" className="p-4">
           <AdaptiveLoop compact active={loopStep} />
         </Card>
 
         <div className="grid lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 space-y-5">
-            <Card className="space-y-5" lang={contentLang} dir={contentLang === "ar" ? "rtl" : "ltr"}>
+            <Card className="space-y-5 border-[3px] border-brand-200 shadow-lift" lang={contentLang} dir={contentLang === "ar" ? "rtl" : "ltr"}>
               <p className="text-xs font-bold text-brand-600" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
                 {t("homework.adaptedVersion")}
               </p>
               <MathText as="p" text={exercise.instruction} className="text-xl font-bold leading-relaxed" />
               <AudioControls text={exercise.audio_script || exercise.instruction || ""} lang={contentLang} />
               {exercise.visual && (
-                <div className="rounded-2xl bg-surface p-4 overflow-x-auto">
+                <div className="rounded-2xl bg-bg-sky border-2 border-sky-200 p-4 overflow-x-auto">
                   <MathVisual visual={exercise.visual as never} />
                 </div>
               )}
               {!!exercise.steps?.length && (
                 <ol className="space-y-2">
                   {exercise.steps.map((s, i) => (
-                    <li key={i} className="flex gap-3">
-                      <span className="grid place-items-center w-7 h-7 rounded-full bg-brand-600 text-white text-sm font-bold shrink-0">{i + 1}</span>
+                    <li key={i} className={cn("flex gap-3 rounded-2xl p-3 border", ["bg-bg-mint border-mint-200", "bg-bg-yellow border-sun-200", "bg-bg-peach border-peach-200", "bg-bg-pink border-candy-200"][i % 4])}>
+                      <span className="grid place-items-center w-8 h-8 rounded-full bg-white text-ink text-sm font-extrabold shrink-0 border-2 border-ink/80">{i + 1}</span>
                       <MathText text={s} className="pt-0.5" />
                     </li>
                   ))}
@@ -247,7 +249,7 @@ function ParentHomeworkDetailInner() {
             </Card>
             <div lang={locale} className="space-y-4">
               {exercise.adaptation_rationale && (
-                <Card className="bg-mint-50 border-mint-200 space-y-1.5">
+                <Card tone="mint" className="space-y-1.5">
                   <p className="font-bold text-mint-800">{t("homework.why")}</p>
                   <ForeignText text={exercise.adaptation_rationale} lang={contentLang} className="block text-sm" />
                 </Card>
